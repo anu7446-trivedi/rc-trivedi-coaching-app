@@ -4,7 +4,7 @@
 > Claude (ya koi bhi developer) ko bas ye bolein: **"ZAROORI_JAANKARI.md padho"**.
 > Yahan koi password ya secret key nahi likhi hai. Wo aapke paas hi surakshit rahein.
 
-Aakhri update: 4 December 2026
+Aakhri update: 6 December 2026
 
 ---
 
@@ -85,7 +85,7 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 ## 5. Abhi ke baaki kaam (Pending)
 | Kaam | Kab tak | Status |
 |---|---|---|
-| Play Store **production review** | 30 Nov ko bheja, 7–8 Dec tak intezaar | ⏳ "Changes in review" |
+| Play Store **production review** | 30 Nov bheja, 6 Dec ko "Metadata policy" (description me keyword list) ke kaaran reject hua. Description theek karke 6 Dec ko dobara bheja | ⏳ "Changes in review" |
 | **Expo Starter plan cancel** ($19/month) | **10 December 2026 se pehle** | https://expo.dev/accounts/anudiv7446s-team/settings/billing |
 | Razorpay me **UPI chalu** | Jaldi | ⏳ |
 | App live hone par: Div ka Sampoorn course hatana | Live ke baad | |
@@ -110,6 +110,8 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 ---
 
 ## 7. Zaroori savdhaniyan
+- Play Store description me **keywords ki list** (jaise "Navodaya coaching, JNVST class 6, …") kabhi mat likhiye. Isi wajah se 6 Dec ko app reject hua tha. Naya description `store/PlayStore_Listing.txt` me hai.
+- App icon ChatGPT se bana hai. Play Console me "AI asset" ke roop me label kiya gaya hai (icon + feature graphic).
 - Koi password, OTP, Razorpay **secret** key kisi ko na bhejein.
 - "Google Ads Rs 20,000" jaise offer sirf vigyapan hain. Inme paisa lag sakta hai, zarurat nahi.
 - Play Console me **"Remove changes"** ya app **"Unpublish"** galti se na dabayein.
