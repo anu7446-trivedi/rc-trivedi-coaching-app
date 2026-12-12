@@ -10,13 +10,13 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#002152"
+      "backgroundColor": "#6e1023"
     },
     "android": {
       "package": "com.rctrivedi.coaching",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#002152"
+        "backgroundColor": "#6e1023"
       },
       "googleServicesFile": "./google-services.json",
       "blockedPermissions": [
