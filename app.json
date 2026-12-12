@@ -2,7 +2,7 @@
   "expo": {
     "name": "RC Trivedi Coaching",
     "slug": "rc-trivedi-coaching",
-    "version": "5.0.0",
+    "version": "5.0.1",
     "scheme": "rctrivedi",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
