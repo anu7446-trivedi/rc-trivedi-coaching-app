@@ -116,3 +116,10 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - "Google Ads Rs 20,000" jaise offer sirf vigyapan hain. Inme paisa lag sakta hai, zarurat nahi.
 - Play Console me **"Remove changes"** ya app **"Unpublish"** galti se na dabayein.
 - Firebase budget alert email aaye to dekh lein (abhi kharcha lagbhag ₹0 hai).
+
+## 12 Dec 2026: Impersonation rejection aur naya logo
+- Play ne app ko "Impersonation / Misleading Title" policy me reject kiya (naam me "Navodaya", icon me sarkari jaisa logo).
+- Fix: naya logo (maroon background, RC + topi + kitab, koi sarkari nishaan nahi). Naam: "RC Trivedi Coaching Center".
+- Kabhi bhi naam, icon ya screenshot me "Navodaya", "JNV", NVS, sarkari logo, jhanda ya imaarat mat lagana.
+- Naya build: v5.0.1, versionCode 14 (EAS build cbd4997e-a77b-42aa-af67-ec83d41f74eb).
+- Naya logo AI se nahi bana, isliye Play me "Don't label assets" chunna hai.
