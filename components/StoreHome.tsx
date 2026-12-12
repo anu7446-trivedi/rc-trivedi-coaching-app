@@ -7,7 +7,7 @@ import { useAuth } from "../lib/auth";
 import { useLoad } from "../lib/useLoad";
 import { BannerCarousel, CategoryGrid, CourseCard } from "./store";
 import { Screen } from "./ui";
-import { C } from "../lib/theme";
+import { C, DISCLAIMER } from "../lib/theme";
 
 export default function StoreHome() {
   const { student } = useAuth();
@@ -91,6 +91,7 @@ export default function StoreHome() {
           </View>
         </View>
       ) : null}
+      <Text style={s.disc}>{DISCLAIMER}</Text>
     </Screen>
   );
 }
@@ -113,4 +114,5 @@ const s = StyleSheet.create({
   ca: { color: "#c8d4e6", fontSize: 12, marginTop: 2 },
   cb: { flexDirection: "row", gap: 6, backgroundColor: C.maroon, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10, alignItems: "center" },
   cbT: { color: "#fff", fontWeight: "800" },
+  disc: { color: C.sub, fontSize: 12, lineHeight: 18, textAlign: "center", marginTop: 14, marginBottom: 6 },
 });

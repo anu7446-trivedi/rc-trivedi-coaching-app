@@ -13,3 +13,6 @@ export const C = {
   orange: "#d97706",
   light: "#eaf2ff",
 };
+
+export const DISCLAIMER =
+  "ℹ️ Yah RC Trivedi Coaching Center (Raghavpur, Barabanki) ka niji (private) app hai. Iska Navodaya Vidyalaya Samiti (NVS) ya kisi bhi sarkari vibhag se koi sambandh nahi hai.";

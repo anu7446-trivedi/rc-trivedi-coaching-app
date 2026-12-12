@@ -82,7 +82,7 @@ export const DEFAULT_SETTINGS: Settings = {
   ownerName: "Anurag Trivedi",
   ownerTitle: "Owner — RC Trivedi Coaching Center",
   ownerPhoto: "",
-  ownerMessage: "Har bacche ka sapna, hamara lakshya. Navodaya ki pakki taiyari ke liye hum aapke saath hain.",
+  ownerMessage: "Har bacche ka sapna, hamara lakshya. Class 6 pravesh pariksha ki pakki taiyari ke liye hum aapke saath hain.",
 };
 
 // ---------- Helpers ----------
