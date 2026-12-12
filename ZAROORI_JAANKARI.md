@@ -127,3 +127,4 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - App ke andar ki photo (Firestore) me JNV building + tiranga tha: home banner, Sampoorn course, JNV English course, 50 Model Test Paper. Nayi saaf photo `store/in-app/` me hain; Admin panel se badalni hain.
 - Naye Play Store screenshots: `store/Screenshot_*.png`.
 - Baaki: website (rc-trivedi-coaching.web.app) par abhi purana logo hai (website/logo.png). Baad me naya logo lagakar deploy karna hai.
+- 12 Dec 2026 raat: 8 changes review me bheje (v15 (5.0.1) production + naam, short/full description, icon, screenshots, feature graphic). Admin panel se banner, 3 course photo, owner message, About badle (ab app me kahin JNV building/jhanda nahi). Review me 1-7 din.
