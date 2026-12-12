@@ -1,0 +1,48 @@
+========== PLAY STORE LISTING — RC Trivedi Coaching ==========
+
+App name (30 akshar tak):
+RC Trivedi Coaching Center
+
+Short description (80 akshar tak):
+नवोदय कक्षा 6 प्रवेश परीक्षा की तैयारी: वीडियो, PDF नोट्स और ऑनलाइन टेस्ट
+
+Full description:
+RC Trivedi Coaching Center (राघवपुर, बाराबंकी) का ऐप। इसमें कक्षा 5 के बच्चों के लिए नवोदय विद्यालय (JNVST) कक्षा 6 प्रवेश परीक्षा की तैयारी मोबाइल पर करवाई जाती है।
+
+📚 ऐप में क्या मिलेगा:
+✔ मानसिक योग्यता (Reasoning), गणित, हिंदी भाषा और EVS के कोर्स
+✔ अध्यायवार PDF नोट्स, जो ऐप के अंदर ही पढ़े जा सकते हैं
+✔ वीडियो क्लास और लाइव क्लास
+✔ टॉपिक के अनुसार ऑनलाइन टेस्ट, तुरंत रिज़ल्ट और सही उत्तर के साथ
+✔ मॉडल टेस्ट पेपर से परीक्षा जैसा अभ्यास
+✔ सम्पूर्ण कोर्स, जिसमें सभी विषय एक साथ हैं
+✔ कुछ मुफ़्त नोट्स और टेस्ट
+✔ कोचिंग की सूचनाएँ (नोटिस), उपस्थिति और फीस की जानकारी
+
+🔐 लॉगिन और भुगतान:
+• मोबाइल नंबर और OTP से लॉगिन
+• कार्ड या नेट बैंकिंग से सुरक्षित भुगतान (Razorpay)
+• भुगतान के बाद कोर्स अपने आप खुल जाता है
+
+ℹ️ ध्यान दें: यह एक निजी कोचिंग का ऐप है। इसका नवोदय विद्यालय समिति (NVS) या किसी सरकारी विभाग से कोई संबंध नहीं है।
+
+📞 संपर्क: 9005167446
+📍 राघवपुर, बाराबंकी, उत्तर प्रदेश
+🌐 https://rc-trivedi-coaching.web.app
+
+---------------------------------------------------------------
+App category: Education
+Contact email: rct.anurag.2015@gmail.com
+Contact phone: +91 9005167446
+Website: https://rc-trivedi-coaching.web.app
+Privacy policy URL: https://rc-trivedi-coaching.web.app/privacy.html
+Account deletion URL: https://rc-trivedi-coaching.web.app/delete-account.html
+
+App access (Play review ke liye login):
+  "All or some functionality is restricted" chunein → Add instructions:
+  Name: Student test login
+  Username/phone: 9999999999
+  Password/OTP: 123456
+  Note: Login screen par "Student" chunein, mobile 9999999999 daalein, "OTP Bhejein" dabayein, OTP 123456 daalein.
+
+Ads: No, app me ads nahi hain.
