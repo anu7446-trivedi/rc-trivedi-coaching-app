@@ -123,3 +123,7 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Kabhi bhi naam, icon ya screenshot me "Navodaya", "JNV", NVS, sarkari logo, jhanda ya imaarat mat lagana.
 - Naya build: v5.0.1, versionCode 14 (EAS build cbd4997e-a77b-42aa-af67-ec83d41f74eb).
 - Naya logo AI se nahi bana, isliye Play me "Don't label assets" chunna hai.
+- 12 Dec: Poori jaanch ke baad: app me disclaimer joda (Home aur More screen par: "niji app, NVS ya sarkari vibhag se koi sambandh nahi"). Naya build versionCode 15 (EAS ef9490c0-36f8-4cbc-8222-4c202363c727). Version 14 upload NAHI karna.
+- App ke andar ki photo (Firestore) me JNV building + tiranga tha: home banner, Sampoorn course, JNV English course, 50 Model Test Paper. Nayi saaf photo `store/in-app/` me hain; Admin panel se badalni hain.
+- Naye Play Store screenshots: `store/Screenshot_*.png`.
+- Baaki: website (rc-trivedi-coaching.web.app) par abhi purana logo hai (website/logo.png). Baad me naya logo lagakar deploy karna hai.
