@@ -126,5 +126,5 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - 12 Dec: Poori jaanch ke baad: app me disclaimer joda (Home aur More screen par: "niji app, NVS ya sarkari vibhag se koi sambandh nahi"). Naya build versionCode 15 (EAS ef9490c0-36f8-4cbc-8222-4c202363c727). Version 14 upload NAHI karna.
 - App ke andar ki photo (Firestore) me JNV building + tiranga tha: home banner, Sampoorn course, JNV English course, 50 Model Test Paper. Nayi saaf photo `store/in-app/` me hain; Admin panel se badalni hain.
 - Naye Play Store screenshots: `store/Screenshot_*.png`.
-- Website: `website/logo.png` repo me naye maroon logo se badal diya (12 Dec). Abhi **deploy baaki hai** (laptop se `npx firebase-tools login` phir `npx firebase-tools deploy --only hosting`). Tab tak live website/privacy page par purana logo dikhega.
+- Website: `website/logo.png` repo me naye maroon logo se badal diya (12 Dec). 13 Dec ko laptop se deploy ho gaya (anu7446@gmail.com se `npx.cmd firebase-tools login`, phir `deploy --only hosting`). Laptop par Node.js aur Git ab installed hain.
 - 12 Dec 2026 raat: 8 changes review me bheje (v15 (5.0.1) production + naam, short/full description, icon, screenshots, feature graphic). Admin panel se banner, 3 course photo, owner message, About badle (ab app me kahin JNV building/jhanda nahi). Review me 1-7 din.
