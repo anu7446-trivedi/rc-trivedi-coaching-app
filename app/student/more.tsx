@@ -8,7 +8,8 @@ import { deleteMyAccount, uploadMyPhoto } from "../../lib/db";
 import { getSettings } from "../../lib/db";
 import { useLoad } from "../../lib/useLoad";
 import { Btn, Row, Screen, confirm, notify } from "../../components/ui";
-import { C, DISCLAIMER } from "../../lib/theme";
+import { C } from "../../lib/theme";
+import { Disclaimer } from "../../components/Disclaimer";
 
 const PRIVACY = "https://rc-trivedi-coaching.web.app/privacy.html";
 
@@ -57,7 +58,7 @@ export default function More() {
           try { await deleteMyAccount(); notify("Account delete ho gaya"); }
           catch (e: any) { notify("Delete nahi hua", (e?.code ?? "").includes("recent-login") ? "Suraksha ke liye pehle Logout karke dobara OTP se login karein, phir turant delete karein." : authErrorHi(e)); }
         })}>Account delete karein</Text>
-      <Text style={{ textAlign: "center", color: C.sub, fontSize: 12, lineHeight: 18, marginTop: 18 }}>{DISCLAIMER}</Text>
+      <Disclaimer />
     </Screen>
   );
 }

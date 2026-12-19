@@ -16,3 +16,10 @@ export const C = {
 
 export const DISCLAIMER =
   "ℹ️ Yah RC Trivedi Coaching Center (Raghavpur, Barabanki) ka niji (private) app hai. Iska Navodaya Vidyalaya Samiti (NVS) ya kisi bhi sarkari vibhag se koi sambandh nahi hai.";
+
+// Official sources for government exam information (Play "Misleading Claims" policy).
+export const OFFICIAL_SOURCES: { label: string; url: string }[] = [
+  { label: "Navodaya Vidyalaya Samiti (JNVST)", url: "https://navodaya.gov.in" },
+  { label: "Sainik School (AISSEE) — NTA", url: "https://exams.nta.ac.in/AISSEE/" },
+];
+
