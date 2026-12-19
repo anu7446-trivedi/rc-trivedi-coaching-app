@@ -128,3 +128,9 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Naye Play Store screenshots: `store/Screenshot_*.png`.
 - Website: `website/logo.png` repo me naye maroon logo se badal diya (12 Dec). 13 Dec ko laptop se deploy ho gaya (anu7446@gmail.com se `npx.cmd firebase-tools login`, phir `deploy --only hosting`). Laptop par Node.js aur Git ab installed hain.
 - 12 Dec 2026 raat: 8 changes review me bheje (v15 (5.0.1) production + naam, short/full description, icon, screenshots, feature graphic). Admin panel se banner, 3 course photo, owner message, About badle (ab app me kahin JNV building/jhanda nahi). Review me 1-7 din.
+
+### 19 Dec 2026 — Misleading Claims rejection (sarkari jaankari ka source link)
+- Google ne Full description me "नवोदय (JNVST)" ka zikr dekh kar kaha: sarkari website ka link aur "sarkari nahi" disclaimer upar chahiye.
+- Fix: naya Full description (`store/PlayStore_Listing.txt`) — disclaimer sabse upar + navodaya.gov.in aur exams.nta.ac.in/AISSEE links.
+- App me bhi `components/Disclaimer.tsx` se official links (tap karke khulte hain). Build 16 (5.0.1): https://expo.dev/artifacts/eas/QnRRcttsbQ_ZQNk17up5FcVwldYBwwYx--AbhRkHCDg.aab
+- Aage se: description/app me kisi sarkari pariksha ka naam likhein to uska official .gov link bhi saath me dein.
