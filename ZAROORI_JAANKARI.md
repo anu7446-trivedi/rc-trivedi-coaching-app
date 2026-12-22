@@ -135,3 +135,8 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - App me bhi `components/Disclaimer.tsx` se official links (tap karke khulte hain). Build 16 (5.0.1): https://expo.dev/artifacts/eas/QnRRcttsbQ_ZQNk17up5FcVwldYBwwYx--AbhRkHCDg.aab
 - Aage se: description/app me kisi sarkari pariksha ka naam likhein to uska official .gov link bhi saath me dein.
 - 19 Dec: naya description + build 16 + listing (8 changes) review ke liye bheje. Status: Changes in review.
+
+### 22 Dec 2026 — APP LIVE ✅
+- Version 16 (5.0.1) approve hokar Production me publish ho gaya. Policy tasks: 0.
+- Play Store link: https://play.google.com/store/apps/details?id=com.rctrivedi.coaching
+- Aage ke kaam: (1) Play Console me India "alternative billing" form (Razorpay ke liye), (2) test student 9999999999 ka course hatana — lekin test number Google review ke liye rehne dein, (3) website par "Get it on Google Play" button, (4) Expo Starter plan cancel check.
