@@ -150,5 +150,5 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Baaki: License tester add karna, test purchase, phir build 17 Production me.
 - 23 Dec: TEST PURCHASE SAFAL ✅ (license tester anu7446, test card) — English Medium course test student 9999999999 ke liye khul gaya. Play ne 2499 ko 2,500.00 dikhaya (rounding).
 - 23 Dec: License tester list "Owner test" (sirf anu7446@gmail.com) — "RC Testers" ko license tester NAHI banaya (warna muft course). Div ka test English course hataya. Build 17 Production review me bheja.
-- Test order (₹2,499, source play) `orders` collection me hai — admin "kamai" me dikh raha hai; Firebase console se delete karna hai.
+- Test order (GPA.3311-5111-2592-30810) Firebase console se delete kar diya ✅.
 - Baaki: 15% service fee terms accept (Associated developer accounts page par "Review and enroll" banner).
