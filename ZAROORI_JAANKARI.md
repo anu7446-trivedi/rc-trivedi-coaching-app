@@ -140,3 +140,8 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Version 16 (5.0.1) approve hokar Production me publish ho gaya. Policy tasks: 0.
 - Play Store link: https://play.google.com/store/apps/details?id=com.rctrivedi.coaching
 - Aage ke kaam: (1) Play Console me India "alternative billing" form (Razorpay ke liye), (2) test student 9999999999 ka course hatana — lekin test number Google review ke liye rehne dein, (3) website par "Get it on Google Play" button, (4) Expo Starter plan cancel check.
+
+### 23 Dec 2026 — Google Play Billing (Razorpay ki jagah)
+- Merchant account bana (payments profile "Anurag kumar"). Account group "RC Trivedi Coaching Center" bana. 15% fee ke terms accept karna BAAKI (Associated developer accounts page par "Review and enroll" banner aane par).
+- Code: `lib/play.ts` (expo-iap). Har course ka Play product ID = `course_` + courseId lowercase. Server: `verifyPlayPurchase` (functions/index.js) Google se check karke course kholta hai aur consume karta hai.
+- Zaroori setup: (1) Google Cloud me "Google Play Android Developer API" chalu (project rc-trivedi-coaching), (2) Play Console > Users and permissions me `2257172402-compute@developer.gserviceaccount.com` ko invite — "View financial data" + "Manage orders and subscriptions", (3) functions deploy (laptop): `npx.cmd firebase-tools deploy --only functions --project rc-trivedi-coaching`, (4) build 17 pehle Closed testing par, products banakar test, phir Production.
