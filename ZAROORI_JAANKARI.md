@@ -149,3 +149,6 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Laptop deploy tip: project folder ke path me space hai, isliye Firebase deploy "cannot find the path" deta hai; laptop Claude ne temporary drive (subst R:) se deploy kiya.
 - Baaki: License tester add karna, test purchase, phir build 17 Production me.
 - 23 Dec: TEST PURCHASE SAFAL ✅ (license tester anu7446, test card) — English Medium course test student 9999999999 ke liye khul gaya. Play ne 2499 ko 2,500.00 dikhaya (rounding).
+- 23 Dec: License tester list "Owner test" (sirf anu7446@gmail.com) — "RC Testers" ko license tester NAHI banaya (warna muft course). Div ka test English course hataya. Build 17 Production review me bheja.
+- Test order (₹2,499, source play) `orders` collection me hai — admin "kamai" me dikh raha hai; Firebase console se delete karna hai.
+- Baaki: 15% service fee terms accept (Associated developer accounts page par "Review and enroll" banner).
