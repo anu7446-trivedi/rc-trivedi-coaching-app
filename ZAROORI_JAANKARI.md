@@ -148,3 +148,4 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - 23 Dec: API chalu ✅, service account Play Console me joda ✅ (4 permissions), build 17 Closed testing (alpha) review me ✅, 8 products Active ✅ (prices `store/Play_Products.txt`), admin panel price match ✅, `verifyPlayPurchase` laptop se deploy ✅ (asia-south1).
 - Laptop deploy tip: project folder ke path me space hai, isliye Firebase deploy "cannot find the path" deta hai; laptop Claude ne temporary drive (subst R:) se deploy kiya.
 - Baaki: License tester add karna, test purchase, phir build 17 Production me.
+- 23 Dec: TEST PURCHASE SAFAL ✅ (license tester anu7446, test card) — English Medium course test student 9999999999 ke liye khul gaya. Play ne 2499 ko 2,500.00 dikhaya (rounding).
