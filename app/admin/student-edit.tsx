@@ -44,7 +44,7 @@ export default function StudentEdit() {
           <View key={e.id} style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 6 }}>
             <View style={{ flex: 1 }}>
               <Text style={{ fontWeight: "800", color: C.text }}>{title(e.courseId)}</Text>
-              <Text style={{ color: C.sub, fontSize: 11 }}>{e.source === "razorpay" ? "Online payment" : "Admin ne diya"} • {fmtDate(e.expiresAt)} tak</Text>
+              <Text style={{ color: C.sub, fontSize: 11 }}>{e.source === "razorpay" ? "Online payment" : e.source === "play" ? "Google Play payment" : "Admin ne diya"} • {fmtDate(e.expiresAt)} tak</Text>
             </View>
             <Badge label={isActive(e) ? "Active" : "Expired"} color={isActive(e) ? C.green : C.red} />
             <Btn small outline color={C.red} title="Hatayein" onPress={() => confirm("Access hatayein?", title(e.courseId), async () => { await revokeEnrollment(e.id); reload(); })} />

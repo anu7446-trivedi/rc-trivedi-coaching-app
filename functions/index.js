@@ -28,7 +28,7 @@ const safeEqual = (a, b) => {
 };
 
 /** Course (aur bundle ke andar ke sab course) student ke liye khol do. Dobara chalne par bhi safe. */
-async function grant(orderId, paymentId) {
+async function grant(orderId, paymentId, source = "razorpay") {
   const orderRef = db.collection("orders").doc(orderId);
   await db.runTransaction(async (tx) => {
     const snap = await tx.get(orderRef);
@@ -46,7 +46,7 @@ async function grant(orderId, paymentId) {
       const cur = existing[i].exists ? existing[i].data().expiresAt.toMillis() : 0;
       const base = Math.max(now, cur);
       tx.set(r, {
-        uid: o.uid, courseId: ids[i], source: "razorpay", amount: o.amount, paymentId, orderId,
+        uid: o.uid, courseId: ids[i], source, amount: o.amount, paymentId, orderId,
         expiresAt: admin.firestore.Timestamp.fromMillis(base + days * 86400000),
         createdAt: admin.firestore.FieldValue.serverTimestamp(),
       });
@@ -107,4 +107,64 @@ exports.razorpayWebhook = onRequest({ secrets: [RAZORPAY_WEBHOOK_SECRET] }, asyn
     catch (e) { console.error("webhook grant failed", orderId, e); }
   }
   res.status(200).send("ok");
+});
+
+// =====================================================================
+//  Google Play Billing
+//  verifyPlayPurchase: app se purchaseToken aata hai. Server Google Play se pakka karta hai
+//  ki payment hui hai aur isi student (uid) ki hai, phir course kholta hai aur purchase ko
+//  "consume" karta hai (taaki validity khatam hone par dobara khareeda ja sake).
+//  Zaroori: Play Console > Users and permissions me is project ka service account
+//  (<project-number>-compute@developer.gserviceaccount.com) "View financial data" +
+//  "Manage orders" permission ke saath joda ho, aur Google Play Android Developer API chalu ho.
+// =====================================================================
+const { GoogleAuth } = require("google-auth-library");
+const PACKAGE = "com.rctrivedi.coaching";
+const playAuth = new GoogleAuth({ scopes: ["https://www.googleapis.com/auth/androidpublisher"] });
+const playApi = async (path, method = "GET") => {
+  const client = await playAuth.getClient();
+  const url = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${PACKAGE}/purchases/products/${path}`;
+  const res = await client.request({ url, method });
+  return res.data;
+};
+
+exports.verifyPlayPurchase = onCall(async (req) => {
+  const uid = req.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "Pehle login karein.");
+  const productId = String(req.data?.productId || "");
+  const token = String(req.data?.purchaseToken || "");
+  if (!/^course_[a-z0-9]+$/.test(productId) || !token) throw new HttpsError("invalid-argument", "Payment details adhoori hain.");
+
+  // Course dhoondo: product ID = "course_" + courseId (lowercase)
+  const courses = await db.collection("courses").get();
+  const cDoc = courses.docs.find((d) => `course_${d.id.toLowerCase()}` === productId);
+  if (!cDoc) throw new HttpsError("not-found", "Course nahi mila.");
+
+  let p;
+  try { p = await playApi(`${productId}/tokens/${encodeURIComponent(token)}`); }
+  catch (e) { console.error("play get failed", e?.response?.data || e?.message); throw new HttpsError("unavailable", "Google se payment check nahi ho payi. Thodi der baad app dobara kholein."); }
+  if (p.purchaseState !== 0) throw new HttpsError("failed-precondition", p.purchaseState === 2 ? "Payment abhi pending hai." : "Payment cancel hui hai.");
+  if (p.obfuscatedExternalAccountId && p.obfuscatedExternalAccountId !== uid) throw new HttpsError("permission-denied", "Ye payment kisi aur account ki hai.");
+
+  const orderId = p.orderId || `play_${crypto.createHash("sha256").update(token).digest("hex").slice(0, 32)}`;
+  const st = (await db.collection("students").doc(uid).get()).data() || {};
+  const c = cDoc.data();
+  const orderRef = db.collection("orders").doc(orderId);
+  await db.runTransaction(async (tx) => {
+    const snap = await tx.get(orderRef);
+    if (snap.exists && snap.data().status === "paid") return; // pehle hi khul chuka
+    tx.set(orderRef, {
+      uid, courseId: cDoc.id, courseTitle: c.title || "", amount: Number(c.price) || 0, status: "created",
+      source: "play", productId, studentName: st.name || "", phone: st.phone || "",
+      createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    }, { merge: true });
+  });
+  await grant(orderId, orderId, "play");
+
+  // Consume: purchase khatam, taaki dobara khareed sake. consumptionState 1 = pehle hi consume ho chuka.
+  if (p.consumptionState !== 1) {
+    await playApi(`${productId}/tokens/${encodeURIComponent(token)}:consume`, "POST")
+      .catch((e) => console.error("play consume failed", e?.response?.data || e?.message));
+  }
+  return { ok: true };
 });

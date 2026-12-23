@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import RazorpayCheckout from "react-native-razorpay";
+import { buyWithPlay } from "../../lib/play";
 import {
-  Course, createOrder, fmtDate, getCourse, getCourses, getEnrollment, getSettings, isActive, isFree, verifyPayment,
+  Course, fmtDate, getCourse, getCourses, getEnrollment, getSettings, isActive, isFree,
 } from "../../lib/db";
 import { useAuth } from "../../lib/auth";
 import { useLoad } from "../../lib/useLoad";
@@ -37,8 +37,8 @@ export default function CourseDetail() {
   const canOpen = owned || isFree(course);
   const buyOff = settings.buyEnabled === false;
 
-  // Payment ke baad course khula ya nahi — server (webhook) se pakki jaankari, kuch second tak dekhte hain.
-  const waitForAccess = async (tries = 8) => {
+  // Server ne course khola ya nahi — kuch second tak dekhte hain.
+  const waitForAccess = async (tries = 6) => {
     for (let i = 0; i < tries; i++) {
       if (isActive(await getEnrollment(student!.id, course.id))) return true;
       await new Promise((r) => setTimeout(r, 2000));
@@ -49,30 +49,15 @@ export default function CourseDetail() {
   const buy = async () => {
     if (!user || !student) { router.push("/login"); return; }
     setBusy(true);
-    let res: any = null, err: any = null;
     try {
-      const o = await createOrder(course.id);
-      try {
-        res = await RazorpayCheckout.open({
-          key: o.keyId, order_id: o.orderId, amount: o.amount, currency: "INR",
-          name: settings.name, description: course.title,
-          prefill: { name: student.name, contact: student.phone },
-          theme: { color: C.blue },
-        });
-      } catch (e) { err = e; }
-      if (res?.razorpay_payment_id && res?.razorpay_signature) {
-        await verifyPayment({ orderId: res.razorpay_order_id ?? o.orderId, paymentId: res.razorpay_payment_id, signature: res.razorpay_signature }).catch(() => {});
-      }
-      // Razorpay kabhi payment ke baad bhi error dikha deta hai — isliye server se confirm karo
-      const ok = await waitForAccess(res ? 8 : 4);
-      if (ok) {
+      const r = await buyWithPlay(course.id, student.id);
+      if (r === "ok" || (r === "failed" && (await waitForAccess(3)))) {
         notify("Payment safal ✓", "Course aapke liye khul gaya hai. Padhai shuru karein!");
         reload();
-        return;
-      }
-      const msg = err?.description || err?.error?.description || err?.message || "";
-      if (err && (err?.code === 0 || /cancel/i.test(msg))) notify("Payment cancel hua", "Koi paisa nahi kata. Dobara try kar sakte hain.");
-      else notify("Payment ki pushti nahi hui", "Agar paisa kat gaya ho to 5–10 minute me course apne aap khul jayega (app dobara kholein). Warna coaching se sampark karein.");
+      } else if (r === "cancelled") notify("Payment cancel hua", "Koi paisa nahi kata. Dobara try kar sakte hain.");
+      else if (r === "pending") notify("Payment process ho raha hai", "Payment pakka hote hi course apne aap khul jayega. Thodi der baad app dobara kholein.");
+      else if (r === "unavailable") notify("Abhi ye course khareedna uplabdh nahi", "Thodi der baad try karein, ya coaching se sampark karein.");
+      else notify("Payment ki pushti nahi hui", "Agar paisa kat gaya ho to app dobara kholne par course apne aap khul jayega. Warna coaching se sampark karein.");
     } catch (e: any) {
       notify("Payment shuru nahi hua", e?.message ?? "Internet check karke dobara try karein.");
     } finally { setBusy(false); }
@@ -114,7 +99,7 @@ export default function CourseDetail() {
             </Card>
             <Card>
               <Text style={s.h}>🔒 100% Surakshit Payment</Text>
-              <Text style={s.desc}>Razorpay dwara — UPI (PhonePe, GPay, Paytm), Debit/Credit Card, Net Banking. Payment hote hi course turant khul jata hai.</Text>
+              <Text style={s.desc}>Google Play dwara — UPI, Debit/Credit Card, Net Banking ya Google Play balance. Payment hote hi course turant khul jata hai.</Text>
             </Card>
           </>
         ) : (

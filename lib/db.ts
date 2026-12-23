@@ -37,7 +37,7 @@ export type Item = {
   order: number; durationMin?: number; questions?: Question[]; createdAt?: TS;
 };
 export type Enrollment = {
-  id: string; uid: string; courseId: string; expiresAt: TS; source: "razorpay" | "admin";
+  id: string; uid: string; courseId: string; expiresAt: TS; source: "razorpay" | "play" | "admin";
   amount?: number; paymentId?: string; createdAt?: TS;
 };
 export type Order = {

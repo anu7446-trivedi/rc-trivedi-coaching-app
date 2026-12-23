@@ -9,9 +9,12 @@ import { BannerCarousel, CategoryGrid, CourseCard } from "./store";
 import { Screen } from "./ui";
 import { C } from "../lib/theme";
 import { Disclaimer } from "./Disclaimer";
+import { syncPendingPurchases } from "../lib/play";
 
 export default function StoreHome() {
   const { student } = useAuth();
+  // Koi Google Play payment adhoori reh gayi ho to use pakka karke course khol do.
+  React.useEffect(() => { if (student?.id) syncPendingPurchases().then(() => reload()).catch(() => {}); }, [student?.id]);
   const { data, loading, reload } = useLoad(async () => {
     const [settings, courses, enr, notices] = await Promise.all([
       getSettings(),
