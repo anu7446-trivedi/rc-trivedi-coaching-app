@@ -1,0 +1,16 @@
+Google Play one-time products (Play Console > Monetize with Play > Products > One-time products)
+Product ID bilkul aisa hi daalein (app isi se course pehchanta hai). Price aap tay karein.
+Agar admin panel me naya course banayein, to uska product ID = "course_" + course ID (chhote akshar).
+
+Product ID                         | Play price (23 Dec) | Course
+course_k78ipsn2i7bt8qzxkmki        | 1999 | Sampoorn Course (Hindi me) — Video Classes ke saath
+course_0celpkomerqynayr03ji        | 2499 | Class 6 Entrance – Complete Course (English Medium)
+course_vvzxunjklmlobbhojp7w        |  599 | Ganit (Maths) Course
+course_axijd5164tr5wkmma8l6        |  699 | 50 Model Test Paper
+course_ozl25pwgzwjjqfapx4jo        |  499 | Topic-wise Test Series
+course_exjjntryt1rtwttj9xfw        |  299 | Reasoning (Mansik Yogyata) Course
+course_zuulowidwfs7nej3oiag        |  299 | Hindi (Bhasha) Course
+course_dxejzvva7h9xw9ogn77m        |  399 | EVS / Paryavaran Adhyayan Course
+(Free Mock Test & Notes — free hai, product nahi chahiye)
+
+Saare 8 products 23 Dec 2026 ko Active kiye. Admin panel ke price bhi yahi rakhne hain.
