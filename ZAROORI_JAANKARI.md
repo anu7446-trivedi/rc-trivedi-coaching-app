@@ -154,3 +154,10 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Baaki: 15% service fee terms accept (Associated developer accounts page par "Review and enroll" banner).
 - 25 Dec 2026: Build 17 PRODUCTION me LIVE ✅ (Google Play Billing chalu). 15% service fee ENROLLED ✅ (account group me "Start" → dono sawaal "No" → Save → Review and enroll → Accept).
 - 25 Dec: Website bhi deploy ho gayi ✅ (naye price, English Medium course, Google Play payment text).
+
+### Google Play payout setup (24-25 Dec 2026)
+- Pehli asli bikri: Rishika, EVS ₹399 (GPA.3352-5475-3999-60729) → earnings ₹340.
+- Bank account (Savings ••591, Anurag kumar) jod diya — payments.google.com / Play Console > Payments profile > India only account.
+- Tax: India (Unregistered individual, PAN) = in review (7 din, abhi 5% TDS); US W-8BEN = Approved (Services 0%, Royalties 15%, valid till 31 Dec 2029); Singapore = Accepted; Taiwan = zaroori nahi.
+- Paisa: har mahine ~15 tarikh ko (pichhle mahine ki kamai, ₹100 se zyada ho to).
+- "Start verification" (PA-CB/BillDesk) sirf videsh me bechne ke liye — abhi nahi kiya.
