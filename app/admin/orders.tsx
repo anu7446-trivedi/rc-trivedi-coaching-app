@@ -15,9 +15,9 @@ export default function Orders() {
       <Card style={{ backgroundColor: C.navy }}>
         <Text style={{ color: "#c8d4e6" }}>Kul online kamai ({data.length} order)</Text>
         <Text style={{ color: C.gold, fontSize: 30, fontWeight: "900" }}>{rupee(total)}</Text>
-        <Text style={{ color: "#c8d4e6", fontSize: 11 }}>Razorpay apna ~2% kaat kar baaki paisa aapke bank me bhejta hai (aam taur par 2–3 din me).</Text>
+        <Text style={{ color: "#c8d4e6", fontSize: 11 }}>Google Play (GPA.. order) 15% fee kaat kar paisa har mahine ~15 tarikh ko bank me bhejta hai. Purane pay_.. order Razorpay ke hain.</Text>
       </Card>
-      <Sub>Poora hisaab Razorpay Dashboard me bhi milega.</Sub>
+      <Sub>Poora hisaab: Play Console → Monetize with Play → Financial reports.</Sub>
       {data.length === 0 ? <Empty text="Abhi koi online sale nahi." /> : null}
       {data.map((o) => (
         <View key={o.id} style={{ backgroundColor: "#fff", borderRadius: 12, padding: 12, marginBottom: 8 }}>
