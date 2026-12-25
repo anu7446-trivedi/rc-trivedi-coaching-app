@@ -152,3 +152,5 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - 23 Dec: License tester list "Owner test" (sirf anu7446@gmail.com) — "RC Testers" ko license tester NAHI banaya (warna muft course). Div ka test English course hataya. Build 17 Production review me bheja.
 - Test order (GPA.3311-5111-2592-30810) Firebase console se delete kar diya ✅.
 - Baaki: 15% service fee terms accept (Associated developer accounts page par "Review and enroll" banner).
+- 25 Dec 2026: Build 17 PRODUCTION me LIVE ✅ (Google Play Billing chalu). 15% service fee ENROLLED ✅ (account group me "Start" → dono sawaal "No" → Save → Review and enroll → Accept).
+- Baaki: website deploy (laptop) — code me Google Play wale text/naye price ready hain (commit dda033a).
