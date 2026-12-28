@@ -12,6 +12,7 @@ const menu: { t: string; d: string; i: keyof typeof Ionicons.glyphMap; h: Href; 
   { t: "Courses & Content", d: "Course, price, video, PDF, test", i: "library-outline", h: "/admin/courses", c: "#1d4ed8" },
   { t: "Sales / Kamai", d: "Kisne kya khareeda", i: "cash-outline", h: "/admin/orders", c: "#15803d" },
   { t: "Students", d: "Sabhi students, course dena", i: "people-outline", h: "/admin/students", c: "#7c3aed" },
+  { t: "Students ke Doubts", d: "Sawaalon ka jawab dein", i: "help-buoy-outline", h: "/admin/doubts", c: "#b45309" },
   { t: "Notices", d: "Sabko suchna bhejein", i: "megaphone-outline", h: "/admin/notices", c: "#0d376b" },
   { t: "App Settings & Banners", d: "Banner, naam, phone, UPI", i: "settings-outline", h: "/admin/settings", c: "#475569" },
   { t: "Admission Enquiries", d: "Naye admission ke form", i: "mail-unread-outline", h: "/admin/enquiries", c: "#be185d" },
@@ -20,7 +21,11 @@ const menu: { t: string; d: string; i: keyof typeof Ionicons.glyphMap; h: Href; 
   { t: "Coaching Monthly Fees", d: "Offline fees, UPI verify", i: "wallet-outline", h: "/admin/fees", c: "#d97706" },
 ];
 
+import { setupPush } from "../../lib/push";
+
 export default function AdminHome() {
+  // Naya doubt aane par admin ke phone par notification
+  React.useEffect(() => { setupPush(undefined, undefined, true); }, []);
   const { logout, user } = useAuth();
   const { data, reload, loading } = useLoad(async () => {
     const [st, orders, en, cs] = await Promise.all([getStudents(), getOrders(), getEnquiries(), getCourses(true)]);

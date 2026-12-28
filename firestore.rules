@@ -97,6 +97,17 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Doubt: student apna sawaal bheje aur apne hi sawaal dekhe; jawab sirf admin de
+    match /doubts/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if isStudent()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == "open"
+        && request.resource.data.text is string && request.resource.data.text.size() < 2000
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'text', 'img', 'subject', 'status', 'createdAt']);
+      allow update, delete: if isAdmin();
+    }
+
     // Test rank list — sirf server (rankResult) likhta hai
     match /leaderboards/{iid} {
       allow read: if signedIn();

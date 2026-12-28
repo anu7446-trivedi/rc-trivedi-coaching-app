@@ -229,3 +229,28 @@ exports.rankResult = onDocumentCreated("results/{id}", async (event) => {
     tx.set(lbRef, { itemId: r.itemId, courseId: r.courseId, total: key.length, entries, updatedAt: admin.firestore.FieldValue.serverTimestamp() });
   });
 });
+
+// =====================================================================
+//  Doubts: naya sawaal aaye to admin ko, jawab aaye to us student ko 🔔
+// =====================================================================
+const { onDocumentUpdated } = require("firebase-functions/v2/firestore");
+const sendTopic = (topic, title, body, data = {}) =>
+  admin.messaging().send({
+    topic,
+    notification: { title, body: String(body || "").slice(0, 200) },
+    android: { priority: "high", notification: { color: "#7a1428", sound: "default" } },
+    data,
+  }).catch((e) => console.error("push failed", topic, e));
+
+exports.doubtAsked = onDocumentCreated("doubts/{id}", async (event) => {
+  const d = event.data && event.data.data();
+  if (!d) return;
+  await sendTopic("admins", `❓ Naya doubt — ${d.name || "Student"}`, `${d.subject ? d.subject + ": " : ""}${d.text}`, { doubtId: event.params.id });
+});
+
+exports.doubtAnswered = onDocumentUpdated("doubts/{id}", async (event) => {
+  const before = event.data.before.data(), after = event.data.after.data();
+  if (!after || after.status !== "answered" || !after.uid) return;
+  if (before && before.status === "answered" && before.answer === after.answer && before.answerImg === after.answerImg) return;
+  await sendTopic(`user_${after.uid}`, "👨‍🏫 Aapke sawaal ka jawab aa gaya", after.answer || "Jawab dekhne ke liye app kholein", { doubtId: event.params.id });
+});

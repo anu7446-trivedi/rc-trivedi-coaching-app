@@ -46,7 +46,7 @@ export default function StoreHome() {
   // Koi Google Play payment adhoori reh gayi ho to use pakka karke course khol do.
   React.useEffect(() => { if (student?.id) syncPendingPurchases().then(() => reload()).catch(() => {}); }, [student?.id]);
   // Phone par notification ke liye judo (sab + apna batch).
-  React.useEffect(() => { if (student?.id) setupPush(student.batchId); }, [student?.id, student?.batchId]);
+  React.useEffect(() => { if (student?.id) setupPush(student.batchId, student.id); }, [student?.id, student?.batchId]);
   const { data, loading, reload } = useLoad(async () => {
     const [settings, courses, enr, notices] = await Promise.all([
       getSettings(),
@@ -81,6 +81,17 @@ export default function StoreHome() {
       ) : null}
 
       <BannerCarousel banners={st?.banners ?? []} />
+
+      {student ? (
+        <Pressable style={s.doubt} onPress={() => router.push("/student/doubts")}>
+          <Text style={{ fontSize: 26 }}>❓</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={s.doubtT}>Koi sawaal samajh nahi aaya?</Text>
+            <Text style={s.doubtS}>Photo kheench kar Doubt poochhein — jawab app me milega</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={C.maroon} />
+        </Pressable>
+      ) : null}
 
       <Text style={s.h}>Kya padhna hai?</Text>
       <CategoryGrid />
@@ -156,6 +167,9 @@ export default function StoreHome() {
 }
 
 const s = StyleSheet.create({
+  doubt: { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: "#fff7ed", borderRadius: 14, padding: 12, marginTop: 12, borderWidth: 1, borderColor: "#fed7aa" },
+  doubtT: { fontWeight: "900", color: C.text, fontSize: 15 },
+  doubtS: { color: C.sub, fontSize: 12, marginTop: 2 },
   topper: { width: 170, backgroundColor: "#fff", borderRadius: 16, padding: 12, marginRight: 12, alignItems: "center", borderWidth: 1, borderColor: C.border },
   topperImg: { width: 76, height: 76, borderRadius: 38, borderWidth: 3, borderColor: C.gold, marginBottom: 6 },
   topperName: { fontWeight: "900", color: C.text, fontSize: 15 },

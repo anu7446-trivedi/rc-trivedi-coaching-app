@@ -176,4 +176,5 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Test Rank + Toppers list (server function rankResult) (ho chuka, code me).
 - Ek account ek phone (sessions) (ho chuka, code me).
 - Home par "Hamare Toppers" — Admin → Settings (ho chuka, code me).
+- ❓ Doubt poochhna: student (More + home) photo/likh kar, admin "Students ke Doubts" me jawab; dono taraf 🔔 (functions doubtAsked, doubtAnswered; storage + firestore rules) (ho chuka, code me).
 - Topic-wise Test Series hataya: website se hata diya; owner ko app me Draft + Sampoorn se hatana + Play product Inactive.

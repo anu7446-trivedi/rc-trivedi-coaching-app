@@ -25,6 +25,7 @@ export default function StudentLayout() {
       <Tabs.Screen name="attendance" options={{ href: null, title: "Attendance" }} />
       <Tabs.Screen name="fees" options={{ href: null, title: "Coaching Fees" }} />
       <Tabs.Screen name="profile" options={{ href: null, title: "Profile Edit" }} />
+      <Tabs.Screen name="doubts" options={{ href: null, title: "Doubt Poochhein" }} />
     </Tabs>
   );
 }

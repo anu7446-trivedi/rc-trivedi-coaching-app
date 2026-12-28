@@ -344,6 +344,24 @@ export async function getNotices(batchId?: string) {
   return newestFirst(all);
 }
 export const getAllNotices = async () => newestFirst(await list<Notice>("notices"));
+// ---------- Doubts (student sawaal poochhe, admin jawab de) ----------
+export type Doubt = {
+  id: string; uid: string; name: string; text: string; img?: string; subject?: string;
+  status: "open" | "answered"; answer?: string; answerImg?: string; createdAt?: TS; answeredAt?: TS;
+};
+export const getMyDoubts = async (uid: string) => newestFirst(await list<Doubt>("doubts", where("uid", "==", uid)));
+export const getAllDoubts = async () => newestFirst(await list<Doubt>("doubts"));
+export const askDoubt = (d: { uid: string; name: string; text: string; img?: string; subject?: string }) =>
+  addDoc(collection(db, "doubts"), { ...d, img: d.img ?? "", subject: d.subject ?? "", status: "open", createdAt: serverTimestamp() });
+export const answerDoubt = (id: string, answer: string, answerImg?: string) =>
+  updateDoc(doc(db, "doubts", id), { answer, answerImg: answerImg ?? "", status: "answered", answeredAt: serverTimestamp() });
+export const deleteDoubt = (id: string) => deleteDoc(doc(db, "doubts", id));
+/** Student apne doubt ki photo upload kare (doubts/{uid}/...) */
+export async function uploadDoubtPhoto(uid: string, localUri: string) {
+  const r = ref(storage, `doubts/${uid}/${Date.now()}.jpg`);
+  await putFile(r, localUri, { contentType: "image/jpeg" });
+  return getDownloadURL(r);
+}
 export const addNotice = (n: Omit<Notice, "id" | "createdAt">) => addDoc(collection(db, "notices"), { ...n, createdAt: serverTimestamp() });
 export const deleteNotice = (id: string) => deleteDoc(doc(db, "notices", id));
 

@@ -24,6 +24,7 @@ export default function AdminLayout() {
       <Stack.Screen name="fees" options={{ title: "Coaching Fees" }} />
       <Stack.Screen name="enquiries" options={{ title: "Admission Enquiries" }} />
       <Stack.Screen name="settings" options={{ title: "App Settings" }} />
+      <Stack.Screen name="doubts" options={{ title: "Students ke Doubts" }} />
     </Stack>
   );
 }

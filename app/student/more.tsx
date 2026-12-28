@@ -41,6 +41,7 @@ export default function More() {
         </View>
       </View>
       <Row icon="create-outline" title="Profile Edit" onPress={() => router.push("/student/profile")} />
+      <Row icon="help-buoy-outline" color="#b45309" title="❓ Doubt Poochhein" onPress={() => router.push("/student/doubts")} />
       <Row icon="megaphone-outline" title="Notices / Suchna" onPress={() => router.push("/student/notices")} />
       <Row icon="cart-outline" title="Sabhi Courses" onPress={() => router.push("/courses")} />
       {student!.batchId ? (

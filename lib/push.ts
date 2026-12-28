@@ -7,7 +7,7 @@ import { getMessaging, requestPermission, subscribeToTopic, unsubscribeFromTopic
 
 const KEY_TOPICS = new Set<string>();
 
-export async function setupPush(batchId?: string) {
+export async function setupPush(batchId?: string, uid?: string, admin = false) {
   try {
     if (Platform.OS === "android" && Number(Platform.Version) >= 33) {
       await PermissionsAndroid.request("android.permission.POST_NOTIFICATIONS" as any);
@@ -15,7 +15,9 @@ export async function setupPush(batchId?: string) {
       await requestPermission(getMessaging(getApp()));
     }
     const m = getMessaging(getApp());
-    const want = ["all", ...(batchId && batchId !== "all" ? [`batch_${batchId}`] : [])];
+    const want = admin
+      ? ["admins"]
+      : ["all", ...(batchId && batchId !== "all" ? [`batch_${batchId}`] : []), ...(uid ? [`user_${uid}`] : [])];
     for (const t of KEY_TOPICS) if (!want.includes(t)) await unsubscribeFromTopic(m, t).catch(() => {});
     for (const t of want) await subscribeToTopic(m, t);
     KEY_TOPICS.clear(); want.forEach((t) => KEY_TOPICS.add(t));
