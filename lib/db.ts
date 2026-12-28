@@ -14,6 +14,8 @@ export type Settings = {
   name: string; tagline: string; address: string; phone: string; whatsapp: string;
   upiId: string; upiName: string; about: string; courses: string[]; banners: Banner[];
   privacyUrl?: string;
+  /** Home par "Connect With Us" — khaali chhodne par wo button nahi dikhega */
+  youtubeUrl?: string; instagramUrl?: string; facebookUrl?: string; telegramUrl?: string;
   /** Home page par "Owner" card */
   ownerName?: string; ownerTitle?: string; ownerPhoto?: string; ownerMessage?: string;
   /** false = app me "Buy Now" ki jagah "Sampark karein" (Play Store suraksha switch) */

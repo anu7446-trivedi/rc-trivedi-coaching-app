@@ -168,4 +168,5 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Content ginti asli items se (50 Model Test −32 bug) (ho chuka, code me).
 - Course/content screen tez: sab data ek saath, test results ek hi query me (ho chuka, code me).
 - Course page: "Course Kholein" → "▶ Open", neeche ka button phone ke buttons ke upar (ho chuka, code me).
+- Home par "Connect With Us" (YouTube, WhatsApp, Instagram, Facebook, Telegram) — links Admin → Settings me (ho chuka, code me).
 - TODO: test ke har sawaal/option ke saath PHOTO (figure wale Reasoning/Mock sawaal) — owner ne haan kaha.

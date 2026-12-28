@@ -11,6 +11,35 @@ import { C } from "../lib/theme";
 import { Disclaimer } from "./Disclaimer";
 import { syncPendingPurchases } from "../lib/play";
 
+const SOCIAL: { key: "youtubeUrl" | "whatsapp" | "instagramUrl" | "facebookUrl" | "telegramUrl"; label: string; icon: keyof typeof Ionicons.glyphMap; bg: string }[] = [
+  { key: "youtubeUrl", label: "YouTube", icon: "logo-youtube", bg: "#FF0000" },
+  { key: "whatsapp", label: "WhatsApp", icon: "logo-whatsapp", bg: "#25D366" },
+  { key: "instagramUrl", label: "Instagram", icon: "logo-instagram", bg: "#E1306C" },
+  { key: "facebookUrl", label: "Facebook", icon: "logo-facebook", bg: "#1877F2" },
+  { key: "telegramUrl", label: "Telegram", icon: "paper-plane", bg: "#229ED9" },
+];
+function ConnectWithUs({ st }: { st: any }) {
+  const items = SOCIAL.filter((x) => String(st[x.key] ?? "").trim());
+  if (!items.length) return null;
+  const open = (k: string, v: string) => {
+    const url = k === "whatsapp" ? `https://wa.me/${v.replace(/\D/g, "")}` : /^https?:\/\//.test(v) ? v : `https://${v}`;
+    Linking.openURL(url).catch(() => {});
+  };
+  return (
+    <View style={s.social}>
+      <Text style={s.socialH}>Connect With Us</Text>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", justifyContent: "space-around" }}>
+        {items.map((x) => (
+          <Pressable key={x.key} style={{ alignItems: "center", width: 72, marginVertical: 6 }} onPress={() => open(x.key, String(st[x.key]).trim())}>
+            <View style={[s.socialIc, { backgroundColor: x.bg }]}><Ionicons name={x.icon} size={30} color="#fff" /></View>
+            <Text style={s.socialT}>{x.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+    </View>
+  );
+}
+
 export default function StoreHome() {
   const { student } = useAuth();
   // Koi Google Play payment adhoori reh gayi ho to use pakka karke course khol do.
@@ -85,6 +114,7 @@ export default function StoreHome() {
       {(data?.courses ?? []).filter((c) => !c.featured).map((c) => <CourseCard key={c.id} course={c} owned={data?.owned.has(c.id)} />)}
       {data && data.courses.length === 0 ? <Text style={{ color: C.sub }}>Courses jaldi aa rahe hain…</Text> : null}
 
+      {st ? <ConnectWithUs st={st} /> : null}
       {st ? (
         <View style={s.contact}>
           <Text style={s.cn}>{st.name}</Text>
@@ -101,6 +131,10 @@ export default function StoreHome() {
 }
 
 const s = StyleSheet.create({
+  social: { backgroundColor: "#fff", borderRadius: 16, padding: 14, marginTop: 14, borderWidth: 1, borderColor: C.border },
+  socialH: { fontWeight: "900", fontSize: 17, color: C.text, marginBottom: 8 },
+  socialIc: { width: 56, height: 56, borderRadius: 16, alignItems: "center", justifyContent: "center" },
+  socialT: { fontSize: 12, fontWeight: "700", color: C.text, marginTop: 5 },
   hi: { fontSize: 20, fontWeight: "900", color: C.navy, marginBottom: 12 },
   loginBar: { flexDirection: "row", alignItems: "center", gap: 10, backgroundColor: C.blue, padding: 14, borderRadius: 14, marginBottom: 14 },
   loginT: { color: "#fff", fontWeight: "800", flex: 1 },

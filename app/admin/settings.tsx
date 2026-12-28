@@ -33,6 +33,12 @@ export default function AppSettings() {
         <Input label="WhatsApp (91 ke saath, jaise 919005167446)" keyboardType="phone-pad" value={s.whatsapp} onChangeText={set("whatsapp")} />
         <Input label="About / Parichay" value={s.about} onChangeText={set("about")} multiline />
         <Input label="Privacy Policy link (optional)" autoCapitalize="none" value={s.privacyUrl ?? ""} onChangeText={set("privacyUrl")} />
+        <Label>📱 Connect With Us (home page par)</Label>
+        <Sub>Apne page / channel ka poora link daalein. Jo khaali rahega, wo button nahi dikhega.</Sub>
+        <Input label="YouTube link" autoCapitalize="none" value={s.youtubeUrl ?? ""} onChangeText={set("youtubeUrl")} placeholder="https://youtube.com/@..." />
+        <Input label="Instagram link" autoCapitalize="none" value={s.instagramUrl ?? ""} onChangeText={set("instagramUrl")} placeholder="https://instagram.com/..." />
+        <Input label="Facebook link" autoCapitalize="none" value={s.facebookUrl ?? ""} onChangeText={set("facebookUrl")} placeholder="https://facebook.com/..." />
+        <Input label="Telegram link (optional)" autoCapitalize="none" value={s.telegramUrl ?? ""} onChangeText={set("telegramUrl")} placeholder="https://t.me/..." />
       </Card>
       <Card>
         <Label>🛒 App me "Buy Now" (online payment)</Label>
