@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { buyWithPlay } from "../../lib/play";
 import {
@@ -20,6 +21,7 @@ const typeLabel: Record<string, [string, keyof typeof Ionicons.glyphMap]> = {
 export default function CourseDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { user, student } = useAuth();
+  const insets = useSafeAreaInsets();
   const [tab, setTab] = useState<"overview" | "content">("overview");
   const [busy, setBusy] = useState(false);
   const { data, reload } = useLoad(async () => {
@@ -118,7 +120,7 @@ export default function CourseDetail() {
         <View style={{ height: 80 }} />
       </Screen>
 
-      <View style={s.bar}>
+      <View style={[s.bar, { paddingBottom: 14 + Math.max(insets.bottom, 12) }]}>
         <View style={{ flex: 1 }}>{owned ? <Text style={[s.title, { color: C.green, fontSize: 16 }]}>✓ Khareeda hua</Text> : <PriceLine course={course} big />}</View>
         <Pressable
           disabled={busy}
@@ -127,7 +129,7 @@ export default function CourseDetail() {
             : buy())}
           style={[s.buy, busy && { opacity: 0.6 }, canOpen && { backgroundColor: C.green }]}
         >
-          <Text style={s.buyT}>{busy ? "Ruko…" : canOpen ? "Course Kholein" : buyOff ? "📞 Sampark Karein" : "Buy Now"}</Text>
+          <Text style={s.buyT}>{busy ? "Ruko…" : canOpen ? "▶ Open" : buyOff ? "📞 Sampark Karein" : "Buy Now"}</Text>
         </Pressable>
       </View>
     </View>
