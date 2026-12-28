@@ -97,6 +97,11 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Ek account ek phone: har student sirf apna session padh/likh sakta hai
+    match /sessions/{uid} {
+      allow read, write: if isAdmin() || (signedIn() && request.auth.uid == uid);
+    }
+
     match /notices/{id} {
       allow read: if member();
       allow write: if isAdmin();

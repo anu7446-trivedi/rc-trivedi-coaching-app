@@ -2,7 +2,10 @@ import React, { createContext, useContext, useEffect, useRef, useState } from "r
 import {
   FirebaseAuthTypes, onAuthStateChanged, signInWithEmailAndPassword, signInWithPhoneNumber, signOut,
 } from "@react-native-firebase/auth";
-import { auth } from "./firebase";
+import { Alert } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { doc, onSnapshot, serverTimestamp, setDoc } from "@react-native-firebase/firestore";
+import { auth, db } from "./firebase";
 import { ADMIN_EMAILS } from "../firebaseConfig";
 import { getStudent, Student } from "./db";
 
@@ -44,6 +47,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setLoading(false);
   }), []);
 
+  // ---- Ek account, ek phone ----
+  // Login karte hi is phone ka "session id" server par likh dete hain. Agar wahi account
+  // kisi doosre phone me login hota hai to id badal jaati hai aur ye phone apne aap logout ho jata hai.
+  useEffect(() => {
+    if (!user || isAdminUser(user)) return;
+    let unsub: (() => void) | undefined;
+    let cancelled = false;
+    (async () => {
+      const key = `session_${user.uid}`;
+      let mine = await AsyncStorage.getItem(key);
+      if (!mine) {
+        mine = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+        await AsyncStorage.setItem(key, mine);
+        await setDoc(doc(db, "sessions", user.uid), { deviceId: mine, at: serverTimestamp() }).catch(() => {});
+      }
+      if (cancelled) return;
+      unsub = onSnapshot(doc(db, "sessions", user.uid), async (snap: any) => {
+        const cur = snap?.data?.()?.deviceId;
+        if (cur && cur !== mine) {
+          await AsyncStorage.removeItem(key);
+          await signOut(auth).catch(() => {});
+          Alert.alert("Logout ho gaye", "Aapka account kisi doosre phone me login hua hai. Ek account ek hi phone me chal sakta hai.");
+        }
+      }, () => {});
+    })();
+    return () => { cancelled = true; unsub?.(); };
+  }, [user?.uid]);
+
   const value: Ctx = {
     user, isAdmin: isAdminUser(user), student, loading,
     sendOtp: async (mobile10) => {
@@ -51,13 +82,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     },
     confirmOtp: async (code) => {
       if (!confirmation.current) throw new Error("Pehle OTP mangwaiye.");
+      // Naya login = naya session (upar wala effect banata hai): purana phone apne aap logout ho jayega.
       await confirmation.current.confirm(code);
     },
     loginAdmin: async (email, password) => {
       if (!adminSet.has(email.trim().toLowerCase())) throw new Error("Ye email admin list me nahi hai.");
       await signInWithEmailAndPassword(auth, email.trim(), password);
     },
-    logout: () => signOut(auth),
+    logout: async () => { const u = auth.currentUser; if (u) await AsyncStorage.removeItem(`session_${u.uid}`); await signOut(auth); },
     refreshStudent: () => loadStudent(auth.currentUser),
   };
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
