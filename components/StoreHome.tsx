@@ -10,6 +10,7 @@ import { Screen } from "./ui";
 import { C } from "../lib/theme";
 import { Disclaimer } from "./Disclaimer";
 import { syncPendingPurchases } from "../lib/play";
+import { setupPush } from "../lib/push";
 
 const SOCIAL: { key: "youtubeUrl" | "whatsapp" | "instagramUrl" | "facebookUrl" | "telegramUrl"; label: string; icon: keyof typeof Ionicons.glyphMap; bg: string }[] = [
   { key: "youtubeUrl", label: "YouTube", icon: "logo-youtube", bg: "#FF0000" },
@@ -44,6 +45,8 @@ export default function StoreHome() {
   const { student } = useAuth();
   // Koi Google Play payment adhoori reh gayi ho to use pakka karke course khol do.
   React.useEffect(() => { if (student?.id) syncPendingPurchases().then(() => reload()).catch(() => {}); }, [student?.id]);
+  // Phone par notification ke liye judo (sab + apna batch).
+  React.useEffect(() => { if (student?.id) setupPush(student.batchId); }, [student?.id, student?.batchId]);
   const { data, loading, reload } = useLoad(async () => {
     const [settings, courses, enr, notices] = await Promise.all([
       getSettings(),

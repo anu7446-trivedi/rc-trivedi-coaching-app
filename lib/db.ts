@@ -51,7 +51,7 @@ export type Result = {
   answers: (number | null)[]; submittedAt?: TS;
 };
 export type Batch = { id: string; name: string; timing?: string };
-export type Notice = { id: string; title: string; body: string; batchId: string; createdAt?: TS };
+export type Notice = { id: string; title: string; body: string; batchId: string; push?: boolean; createdAt?: TS };
 export type Attendance = { id: string; date: string; batchId: string; present: string[]; absent: string[] };
 export type Payment = {
   id: string; studentId: string; studentName: string; amount: number; month: string;

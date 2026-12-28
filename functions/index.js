@@ -168,3 +168,29 @@ exports.verifyPlayPurchase = onCall(async (req) => {
   }
   return { ok: true };
 });
+
+// =====================================================================
+//  pushNotice: admin naya notice banaye aur "phone par bhi bhejein" chune,
+//  to students ke phone par notification (🔔) bhejo.
+//  Sirf admin hi notice bana sakta hai (firestore.rules), isliye ye safe hai.
+// =====================================================================
+const { onDocumentCreated } = require("firebase-functions/v2/firestore");
+exports.pushNotice = onDocumentCreated("notices/{id}", async (event) => {
+  const n = event.data && event.data.data();
+  if (!n || !n.push) return;
+  const topic = !n.batchId || n.batchId === "all" ? "all" : `batch_${n.batchId}`;
+  const title = String(n.title || "RC Trivedi Coaching").slice(0, 100);
+  const body = String(n.body || "").slice(0, 300);
+  try {
+    await admin.messaging().send({
+      topic,
+      notification: { title: `📢 ${title}`, body },
+      android: { priority: "high", notification: { color: "#7a1428", sound: "default" } },
+      data: { noticeId: event.params.id },
+    });
+    await event.data.ref.update({ pushedAt: admin.firestore.FieldValue.serverTimestamp(), pushTopic: topic });
+  } catch (e) {
+    console.error("pushNotice failed", e);
+    await event.data.ref.update({ pushError: String(e && e.message || e) }).catch(() => {});
+  }
+});
