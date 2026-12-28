@@ -1,13 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { Pressable, Text } from "react-native";
 import { router } from "expo-router";
 import { authErrorHi, useAuth } from "../lib/auth";
-import { Btn, Card, Chip, H, Input, Screen, Sub, notify } from "../components/ui";
+import { Btn, Card, H, Input, Screen, Sub, notify } from "../components/ui";
 import { C } from "../lib/theme";
 
 export default function Login() {
   const { sendOtp, confirmOtp, loginAdmin, user, isAdmin, student } = useAuth();
   const [mode, setMode] = useState<"student" | "admin">("student");
+  const taps = useRef(0);
+  const tapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [mobile, setMobile] = useState("");
   const [otp, setOtp] = useState("");
   const [sent, setSent] = useState(false);
@@ -55,12 +57,16 @@ export default function Login() {
 
   return (
     <Screen>
-      <H>Login</H>
-      <Sub>Apne mobile number par aaye OTP se login karein. Naye student ka account apne aap ban jayega.</Sub>
-      <View style={{ flexDirection: "row", marginBottom: 8 }}>
-        <Chip label="👨‍🎓 Student" active={mode === "student"} onPress={() => setMode("student")} />
-        <Chip label="🛡️ Admin" active={mode === "admin"} onPress={() => setMode("admin")} />
-      </View>
+      {/* Admin login chhupa hai: "Login" shabd par lagatar 7 baar dabane se khulta hai (sirf owner ko pata). */}
+      <Pressable onPress={() => {
+        taps.current += 1;
+        if (tapTimer.current) clearTimeout(tapTimer.current);
+        tapTimer.current = setTimeout(() => { taps.current = 0; }, 2500);
+        if (taps.current >= 7) { taps.current = 0; setMode(mode === "admin" ? "student" : "admin"); }
+      }}>
+        <H>{mode === "admin" ? "Admin Login" : "Login"}</H>
+      </Pressable>
+      <Sub>{mode === "admin" ? "Sirf coaching owner ke liye." : "Apne mobile number par aaye OTP se login karein. Naye student ka account apne aap ban jayega."}</Sub>
       {mode === "student" ? (
         <Card>
           <Input label="Mobile Number" keyboardType="phone-pad" maxLength={10} value={mobile}
