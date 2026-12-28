@@ -33,7 +33,8 @@ export type Course = {
   counts?: Partial<Record<ItemType, number>>; createdAt?: TS;
 };
 export type ItemType = "video" | "live" | "pdf" | "link" | "test";
-export type Question = { q: string; options: string[]; answer?: number };
+/** img = prashn ka figure, optImgs = har option ka figure (optional), sol = hal (sirf submit ke baad dikhta hai) */
+export type Question = { q: string; options: string[]; answer?: number; img?: string; optImgs?: string[]; sol?: string };
 export type Item = {
   id: string; courseId: string; title: string; type: ItemType; url?: string; section?: string;
   order: number; durationMin?: number; questions?: Question[]; createdAt?: TS;
@@ -214,6 +215,17 @@ export async function getItem(courseId: string, id: string) {
   const i = await one<Item>(`courses/${courseId}/items`, id);
   return i ? { ...i, courseId } : null;
 }
+/** Sahi uttar + hal (solution). Student ko sirf test dene ke baad milta hai (firestore.rules). */
+export async function getTestKeyFull(courseId: string, itemId: string): Promise<{ answers: number[]; sols: string[] } | null> {
+  try {
+    const s = await getDoc(doc(db, `courses/${courseId}/keys`, itemId));
+    if (!s.exists()) return null;
+    const d = s.data() as any;
+    return { answers: d.answers ?? [], sols: d.sols ?? [] };
+  } catch {
+    return null;
+  }
+}
 export async function getTestKey(courseId: string, itemId: string): Promise<number[] | null> {
   try {
     const s = await getDoc(doc(db, `courses/${courseId}/keys`, itemId));
@@ -226,14 +238,21 @@ export async function getTestKey(courseId: string, itemId: string): Promise<numb
 export async function saveItem(courseId: string, it: Omit<Item, "id" | "courseId" | "createdAt">, id?: string, prevType?: ItemType) {
   const data: any = { ...it };
   let answers: number[] | null = null;
+  let sols: string[] = [];
   if (it.type === "test" && it.questions) {
     answers = it.questions.map((q) => q.answer ?? 0);
-    data.questions = it.questions.map((q) => ({ q: q.q, options: q.options }));
+    sols = it.questions.map((q) => (q.sol ?? "").trim());
+    data.questions = it.questions.map((q) => {
+      const o: any = { q: q.q, options: q.options };
+      if (q.img) o.img = q.img;
+      if (q.optImgs?.some(Boolean)) o.optImgs = q.options.map((_, j) => q.optImgs?.[j] ?? "");
+      return o;
+    });
   }
   Object.keys(data).forEach((k) => data[k] === undefined && delete data[k]);
   const r = id ? doc(db, `courses/${courseId}/items`, id) : doc(collection(db, `courses/${courseId}/items`));
   await setDoc(r, id ? data : { ...data, createdAt: serverTimestamp() }, { merge: true });
-  if (answers) await setDoc(doc(db, `courses/${courseId}/keys`, r.id), { answers });
+  if (answers) await setDoc(doc(db, `courses/${courseId}/keys`, r.id), { answers, sols });
   await recountCourse(courseId);
   return r.id;
 }

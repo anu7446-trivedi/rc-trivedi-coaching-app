@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
+import * as ImagePicker from "expo-image-picker";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import * as DocumentPicker from "expo-document-picker";
-import { getItem, getItems, getTestKey, ItemType, Question, saveItem, storagePathOf, uploadFile } from "../../lib/db";
+import { getItem, getItems, getTestKeyFull, ItemType, Question, saveItem, storagePathOf, uploadFile, uploadImage } from "../../lib/db";
 import { Btn, Card, Chip, Input, Label, Loading, Screen, Sub, confirm, notify } from "../../components/ui";
 import { C } from "../../lib/theme";
 
@@ -29,6 +30,8 @@ function parseBulk(text: string): Question[] {
     const line = raw.trim();
     if (!line) continue;
     const opt = line.match(/^\(?([A-Da-d])[\).:\-]\s*(.*)$/);
+    const sol = line.match(/^(sol|solution|hal|हल|vyakhya|व्याख्या)\s*[:\-.]\s*(.*)$/i);
+    if (sol && cur) { cur.sol = (cur.sol ? cur.sol + "\n" : "") + sol[2]; continue; }
     const ans = line.match(/^(ans|answer|uttar|उत्तर)\s*[:\-.]?\s*\(?([A-Da-d])/i);
     if (ans && cur) { cur.answer = ans[2].toUpperCase().charCodeAt(0) - 65; continue; }
     if (opt && cur) { cur.options[opt[1].toUpperCase().charCodeAt(0) - 65] = opt[2]; continue; }
@@ -66,8 +69,8 @@ export default function ItemEdit() {
         setType(it.type); setPrevType(it.type); setTitle(it.title); setSection(it.section ?? ""); setUrl(it.url ?? "");
         setOrder(String(it.order ?? 10)); setDuration(String(it.durationMin ?? 30));
         if (it.type === "test") {
-          const key = await getTestKey(cid, id);
-          setQs((it.questions ?? []).map((q, i) => ({ ...q, answer: key?.[i] ?? 0 })));
+          const key = await getTestKeyFull(cid, id);
+          setQs((it.questions ?? []).map((q, i) => ({ ...q, answer: key?.answers[i] ?? 0, sol: key?.sols[i] ?? "" })));
         }
       }
       setReady(true);
@@ -76,14 +79,25 @@ export default function ItemEdit() {
   if (!ready) return <Loading />;
 
   const upd = (i: number, f: (q: Question) => Question) => setQs((all) => all.map((q, k) => (k === i ? f(q) : q)));
+  const [imgBusy, setImgBusy] = useState("");
+  /** Figure ki photo chuno → upload → link wapas */
+  const pickImg = async (tag: string, done: (url: string) => void) => {
+    const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.7, allowsEditing: true });
+    if (r.canceled || !r.assets?.[0]) return;
+    setImgBusy(tag);
+    try { done(await uploadImage(r.assets[0].uri, `tests/${cid}`)); }
+    catch (e: any) { notify("Photo upload nahi hui", e?.message); }
+    finally { setImgBusy(""); }
+  };
 
   const save = async () => {
     if (!title.trim()) return notify("Title likhein");
     let questions: Question[] | undefined;
     if (type === "test") {
-      questions = qs.filter((q) => q.q.trim());
+      questions = qs.filter((q) => q.q.trim() || q.img);
       if (!questions.length) return notify("Kam se kam 1 prashn daalein");
-      const bad = questions.findIndex((q) => q.options.filter((o) => o.trim()).length < 2 || !q.options[q.answer ?? 0]?.trim());
+      const has = (q: Question, j: number) => !!(q.options[j]?.trim() || q.optImgs?.[j]);
+      const bad = questions.findIndex((q) => q.options.filter((_, j) => has(q, j)).length < 2 || !has(q, q.answer ?? 0));
       if (bad >= 0) return notify(`Prashn ${bad + 1} check karein`, "Kam se kam 2 option aur sahi uttar wala option bhara ho.");
     } else if (!storagePathOf(url) && !/^https?:\/\//.test(url.trim())) return notify(type === "pdf" ? "Pehle PDF / photo upload karein" : "Sahi link daalein (https://…)");
     setBusy(true);
@@ -146,7 +160,7 @@ export default function ItemEdit() {
       <Btn title={showBulk ? "Bulk paste band karein" : "📋 Ek saath kai prashn paste karein"} outline onPress={() => setShowBulk(!showBulk)} />
       {showBulk ? (
         <Card>
-          <Sub>Is format me likhein / paste karein:{"\n"}Q1. Bharat ki rajdhani kya hai?{"\n"}A) Mumbai{"\n"}B) Delhi{"\n"}C) Kolkata{"\n"}D) Chennai{"\n"}Ans: B</Sub>
+          <Sub>Is format me likhein / paste karein:{"\n"}Q1. Bharat ki rajdhani kya hai?{"\n"}A) Mumbai{"\n"}B) Delhi{"\n"}C) Kolkata{"\n"}D) Chennai{"\n"}Ans: B{"\n"}Hal: Bharat ki rajdhani Nai Dilli hai. (Hal wali line optional hai)</Sub>
           <Input value={bulk} onChangeText={setBulk} multiline placeholder="Yahan paste karein…" style={{ minHeight: 160 }} />
           <Btn title="Prashn Jodein" onPress={() => {
             const parsed = parseBulk(bulk);
@@ -166,7 +180,16 @@ export default function ItemEdit() {
               <Text style={{ color: C.red, fontWeight: "800" }}>✕ Hatayein</Text>
             </Pressable>
           </View>
-          <Input value={q.q} onChangeText={(v) => upd(i, (x) => ({ ...x, q: v }))} placeholder="Prashn likhein" multiline style={{ minHeight: 60 }} />
+          <Input value={q.q} onChangeText={(v) => upd(i, (x) => ({ ...x, q: v }))} placeholder="Prashn likhein (figure ho to neeche photo lagayein)" multiline style={{ minHeight: 60 }} />
+          {q.img ? (
+            <View style={{ marginBottom: 8 }}>
+              <Image source={{ uri: q.img }} style={{ width: "100%", height: 180, borderRadius: 8, backgroundColor: "#f1f5f9" }} resizeMode="contain" />
+              <Pressable onPress={() => upd(i, (x) => ({ ...x, img: "" }))}><Text style={{ color: C.red, fontWeight: "800", marginTop: 4 }}>✕ Photo hatayein</Text></Pressable>
+            </View>
+          ) : (
+            <Btn small outline icon="image-outline" title={imgBusy === `q${i}` ? "Upload…" : "📷 Prashn ka figure / photo"} loading={imgBusy === `q${i}`}
+              onPress={() => pickImg(`q${i}`, (u) => upd(i, (x) => ({ ...x, img: u })))} />
+          )}
           {q.options.map((o, j) => (
             <View key={j} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
               <Pressable onPress={() => upd(i, (x) => ({ ...x, answer: j }))}
@@ -175,10 +198,21 @@ export default function ItemEdit() {
               </Pressable>
               <View style={{ flex: 1 }}>
                 <Input value={o} onChangeText={(v) => upd(i, (x) => ({ ...x, options: x.options.map((y, k) => (k === j ? v : y)) }))} placeholder={`Option ${String.fromCharCode(65 + j)}`} />
+                {q.optImgs?.[j] ? (
+                  <Pressable onPress={() => upd(i, (x) => ({ ...x, optImgs: x.options.map((_, k) => (k === j ? "" : x.optImgs?.[k] ?? "")) }))}>
+                    <Image source={{ uri: q.optImgs[j] }} style={{ width: 110, height: 70, borderRadius: 6, marginTop: -6, marginBottom: 10, backgroundColor: "#f1f5f9" }} resizeMode="contain" />
+                    <Text style={{ color: C.red, fontSize: 11, marginTop: -8, marginBottom: 8 }}>✕ hatane ke liye photo dabayein</Text>
+                  </Pressable>
+                ) : null}
               </View>
+              <Pressable disabled={!!imgBusy} onPress={() => pickImg(`o${i}_${j}`, (u) => upd(i, (x) => ({ ...x, optImgs: x.options.map((_, k) => (k === j ? u : x.optImgs?.[k] ?? "")) })))}
+                style={{ marginBottom: 12, padding: 6 }}>
+                <Text style={{ fontSize: 20 }}>{imgBusy === `o${i}_${j}` ? "⏳" : "📷"}</Text>
+              </Pressable>
             </View>
           ))}
-          <Sub>Sahi uttar chunne ke liye A/B/C/D gola dabayein (hara = sahi).</Sub>
+          <Sub>Sahi uttar chunne ke liye A/B/C/D gola dabayein (hara = sahi). Option ka figure ho to 📷 dabayein.</Sub>
+          <Input label="Hal / Solution (optional — test ke baad student ko dikhega)" value={q.sol ?? ""} onChangeText={(v) => upd(i, (x) => ({ ...x, sol: v }))} multiline placeholder="jaise: 15 + 27 = 42, isliye B sahi hai" />
         </Card>
       ))}
       <Btn title="+ Ek aur Prashn" outline onPress={() => setQs((a) => [...a, blank()])} />

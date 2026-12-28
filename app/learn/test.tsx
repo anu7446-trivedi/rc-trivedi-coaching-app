@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { usePreventScreenCapture } from "expo-screen-capture";
 import { useAuth } from "../../lib/auth";
 import { maybeAskForRating } from "../../lib/rate";
-import { getItem, getMyResult, getTestKey, Item, Result, score, submitResult } from "../../lib/db";
+import { getItem, getMyResult, getTestKeyFull, Item, Result, score, submitResult } from "../../lib/db";
 import { Btn, Card, Loading, Screen, confirm, notify } from "../../components/ui";
 import { C } from "../../lib/theme";
 
@@ -15,6 +15,7 @@ export default function TakeTest() {
   const [test, setTest] = useState<Item | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [key, setKey] = useState<number[] | null>(null);
+  const [sols, setSols] = useState<string[]>([]);
   const [started, setStarted] = useState(false);
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [left, setLeft] = useState(0);
@@ -26,7 +27,7 @@ export default function TakeTest() {
     if (!student) return;
     const r = await getMyResult(iid, student.id);
     setResult(r);
-    if (r) setKey(await getTestKey(cid, iid));
+    if (r) { const k = await getTestKeyFull(cid, iid); setKey(k?.answers ?? null); setSols(k?.sols ?? []); }
   };
 
   useEffect(() => {
@@ -90,14 +91,23 @@ export default function TakeTest() {
           return (
             <Card key={i}>
               <Text style={s.q}>Q{i + 1}. {q.q}</Text>
+              {q.img ? <Image source={{ uri: q.img }} style={s.qImg} resizeMode="contain" /> : null}
               {q.options.map((o, j) => {
                 const isRight = j === right, isMine = j === mine;
                 return (
                   <View key={j} style={[s.opt, isRight && s.optRight, isMine && !isRight && s.optWrong]}>
                     <Text style={s.optT}>{String.fromCharCode(65 + j)}. {o} {isRight ? "✅" : isMine ? "❌" : ""}</Text>
+                    {q.optImgs?.[j] ? <Image source={{ uri: q.optImgs[j] }} style={s.oImg} resizeMode="contain" /> : null}
                   </View>
                 );
               })}
+              {mine == null ? <Text style={{ color: C.sub, fontSize: 12 }}>⏭ Aapne ye prashn chhoda</Text> : null}
+              {sols[i] ? (
+                <View style={s.sol}>
+                  <Text style={{ fontWeight: "900", color: C.navy, marginBottom: 2 }}>💡 Hal / Vyakhya</Text>
+                  <Text style={{ color: C.text, lineHeight: 20 }}>{sols[i]}</Text>
+                </View>
+              ) : null}
             </Card>
           );
         })}
@@ -137,6 +147,7 @@ export default function TakeTest() {
         {questions.map((q, i) => (
           <Card key={i}>
             <Text style={s.q}>Q{i + 1}. {q.q}</Text>
+            {q.img ? <Image source={{ uri: q.img }} style={s.qImg} resizeMode="contain" /> : null}
             {q.options.map((o, j) => (
               <Pressable
                 key={j}
@@ -144,6 +155,7 @@ export default function TakeTest() {
                 onPress={() => setAnswers((a) => a.map((v, k) => (k === i ? (v === j ? null : j) : v)))}
               >
                 <Text style={[s.optT, answers[i] === j && { color: "#fff" }]}>{String.fromCharCode(65 + j)}. {o}</Text>
+                {q.optImgs?.[j] ? <Image source={{ uri: q.optImgs[j] }} style={s.oImg} resizeMode="contain" /> : null}
               </Pressable>
             ))}
           </Card>
@@ -169,6 +181,9 @@ const s = StyleSheet.create({
   optRight: { backgroundColor: "#e3f6ea", borderColor: C.green },
   optWrong: { backgroundColor: "#fdecea", borderColor: C.red },
   optT: { color: C.text, fontSize: 14 },
+  qImg: { width: "100%", height: 200, borderRadius: 8, marginBottom: 10, backgroundColor: "#f8fafc" },
+  oImg: { width: "100%", height: 90, marginTop: 6, borderRadius: 6, backgroundColor: "#fff" },
+  sol: { backgroundColor: "#fff8e1", borderRadius: 10, padding: 10, marginTop: 4, borderLeftWidth: 4, borderLeftColor: C.gold },
   bar: { flexDirection: "row", justifyContent: "space-between", backgroundColor: C.blue, padding: 12 },
   barT: { color: "#fff", fontWeight: "900" },
 });
