@@ -172,4 +172,8 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - 🔔 Phone notification: Admin → Notices me "phone par bhi bhejein" tick; server function pushNotice (laptop se deploy karna hai) (ho chuka, code me).
 - ⭐ Rating: More menu me "App ko Rate karein" + 3 test ke baad Google ka rating box (ek hi baar); Share me Play Store link (ho chuka, code me).
 - Buttons: "▶ Open" aur "Buy Now" har jagah (ho chuka, code me).
-- TODO: test ke har sawaal/option ke saath PHOTO (figure wale Reasoning/Mock sawaal) — owner ne haan kaha.
+- Test me figure photo (prashn + option) aur Hal/Solution (ho chuka, code me).
+- Test Rank + Toppers list (server function rankResult) (ho chuka, code me).
+- Ek account ek phone (sessions) (ho chuka, code me).
+- Home par "Hamare Toppers" — Admin → Settings (ho chuka, code me).
+- Topic-wise Test Series hataya: website se hata diya; owner ko app me Draft + Sampoorn se hatana + Play product Inactive.
