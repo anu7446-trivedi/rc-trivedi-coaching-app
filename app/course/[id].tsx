@@ -23,10 +23,10 @@ export default function CourseDetail() {
   const [tab, setTab] = useState<"overview" | "content">("overview");
   const [busy, setBusy] = useState(false);
   const { data, reload } = useLoad(async () => {
-    const [course, settings] = await Promise.all([getCourse(id), getSettings()]);
-    const enr = student ? await getEnrollment(student.id, id) : null;
-    const included: Course[] = course?.includes?.length
-      ? (await getCourses()).filter((c) => course.includes.includes(c.id)) : [];
+    const [course, settings, enr, all] = await Promise.all([
+      getCourse(id), getSettings(), student ? getEnrollment(student.id, id) : Promise.resolve(null), getCourses(),
+    ]);
+    const included: Course[] = course?.includes?.length ? all.filter((c) => course.includes.includes(c.id)) : [];
     return { course, settings, enr, included };
   }, [id, student?.id]);
 

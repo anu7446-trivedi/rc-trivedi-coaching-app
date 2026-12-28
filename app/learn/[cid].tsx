@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Text, View } from "react-native";
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { Course, getCourse, getCourses, getItems, getMyResult, Item } from "../../lib/db";
+import { Course, getCourse, getCourses, getItems, getResultsForStudent, Item } from "../../lib/db";
 import { useAuth } from "../../lib/auth";
 import { useLoad } from "../../lib/useLoad";
 import { Badge, Chip, Empty, Loading, Row, Screen } from "../../components/ui";
@@ -19,11 +19,15 @@ export default function Learn() {
   const { student } = useAuth();
   const [f, setF] = useState<(typeof FILTERS)[number]["k"]>("all");
   const { data, loading, reload, error } = useLoad(async () => {
-    const course = await getCourse(cid);
-    const items = await getItems(cid);
-    const subs: Course[] = course?.includes?.length ? (await getCourses()).filter((c) => course.includes.includes(c.id)) : [];
-    const done = new Set<string>();
-    if (student) await Promise.all(items.filter((i) => i.type === "test").map(async (i) => { if (await getMyResult(i.id, student.id)) done.add(i.id); }));
+    // Sab ek saath mangao (pehle ek ke baad ek, aur har test ka result alag-alag — isliye dheema tha).
+    const [course, items, all, myResults] = await Promise.all([
+      getCourse(cid),
+      getItems(cid),
+      getCourses(),
+      student ? getResultsForStudent(student.id).catch(() => []) : Promise.resolve([]),
+    ]);
+    const subs: Course[] = course?.includes?.length ? all.filter((c) => course.includes.includes(c.id)) : [];
+    const done = new Set<string>(myResults.map((r) => r.itemId));
     return { course, items, subs, done };
   }, [cid, student?.id]);
 

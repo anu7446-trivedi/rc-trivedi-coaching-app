@@ -161,3 +161,10 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Tax: India (Unregistered individual, PAN) = in review (7 din, abhi 5% TDS); US W-8BEN = Approved (Services 0%, Royalties 15%, valid till 31 Dec 2029); Singapore = Accepted; Taiwan = zaroori nahi.
 - Paisa: har mahine ~15 tarikh ko (pichhle mahine ki kamai, ₹100 se zyada ho to).
 - "Start verification" (PA-CB/BillDesk) sirf videsh me bechne ke liye — abhi nahi kiya.
+
+### Agle app update (January 2027) me jaana hai
+- R8/DEX optimization (Google, Feb 2027 se pehle).
+- Admin "Kamai" page ka Google Play wala text (ho chuka, code me).
+- Content ginti asli items se (50 Model Test −32 bug) (ho chuka, code me).
+- Course/content screen tez: sab data ek saath, test results ek hi query me (ho chuka, code me).
+- TODO: test ke har sawaal/option ke saath PHOTO (figure wale Reasoning/Mock sawaal) — owner ne haan kaha.
