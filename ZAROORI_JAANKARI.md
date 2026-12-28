@@ -179,4 +179,5 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - ❓ Doubt poochhna: student (More + home) photo/likh kar, admin "Students ke Doubts" me jawab; dono taraf 🔔 (functions doubtAsked, doubtAnswered; storage + firestore rules) (ho chuka, code me).
 - 🔒 Admin login chhupa: login page par "Login" shabd par 7 baar lagatar dabayein → Admin Login khulega (ho chuka, code me).
 - 📄 "PDF Paper + OMR" test: admin PDF + uttar kunji (BCAD…) daale; student paper + OMR, 2 ghante ghadi, auto submit, rank (ho chuka, code me).
+- Har test me "Har prashn ke ank" (jaise 1.25) + result me Ank, % aur progress bar (ho chuka, code me).
 - Topic-wise Test Series hataya: website se hata diya; owner ko app me Draft + Sampoorn se hatana + Play product Inactive.

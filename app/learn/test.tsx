@@ -8,7 +8,7 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { usePreventScreenCapture } from "expo-screen-capture";
 import { useAuth } from "../../lib/auth";
 import { maybeAskForRating } from "../../lib/rate";
-import { getItem, getLeaderboard, getMyResult, getTestKeyFull, Item, storagePathOf, Leaderboard, rankOf, Result, score, submitResult } from "../../lib/db";
+import { getItem, getLeaderboard, getMyResult, getTestKeyFull, Item, storagePathOf, Leaderboard, marksOf, rankOf, Result, score, submitResult } from "../../lib/db";
 import { Btn, Card, Loading, Screen, confirm, notify } from "../../components/ui";
 import { C } from "../../lib/theme";
 
@@ -111,7 +111,19 @@ export default function TakeTest() {
         <Card style={{ backgroundColor: C.navy, alignItems: "center" }}>
           <Text style={{ color: "#c8d4e6" }}>Aapka Score</Text>
           <Text style={{ color: C.gold, fontSize: 44, fontWeight: "900" }}>{sc ? `${sc.right}/${sc.total}` : "—"}</Text>
-          {sc ? <Text style={{ color: "#fff" }}>✅ Sahi {sc.right}   ❌ Galat {sc.wrong}   ⏭ Chhoda {sc.skipped}</Text> : null}
+          {sc ? (() => {
+            const mk = marksOf(sc.right, sc.total, test.marksPerQ ?? 1);
+            return (
+              <>
+                <Text style={{ color: "#fff", fontSize: 18, fontWeight: "900" }}>Ank: {mk.got} / {mk.max}   •   {mk.pct}%</Text>
+                <View style={{ width: "90%", height: 10, backgroundColor: "#ffffff33", borderRadius: 5, marginVertical: 8, overflow: "hidden" }}>
+                  <View style={{ width: `${Math.min(100, mk.pct)}%`, height: 10, backgroundColor: mk.pct >= 75 ? "#22c55e" : mk.pct >= 50 ? C.gold : "#f87171" }} />
+                </View>
+                <Text style={{ color: "#fff" }}>✅ Sahi {sc.right}   ❌ Galat {sc.wrong}   ⏭ Chhoda {sc.skipped}</Text>
+                <Text style={{ color: C.gold, marginTop: 4, fontWeight: "800" }}>{mk.pct >= 90 ? "🌟 Shandaar!" : mk.pct >= 75 ? "👏 Bahut badhiya!" : mk.pct >= 50 ? "👍 Achha hai, aur mehnat karein" : "💪 Abhyas jaari rakhein"}</Text>
+              </>
+            );
+          })() : null}
           {lb && rankOf(lb, student.id) ? (
             <Text style={{ color: "#fff", fontSize: 18, fontWeight: "900", marginTop: 8 }}>
               🏆 Aapki Rank: {rankOf(lb, student.id)!.rank} / {rankOf(lb, student.id)!.of}
@@ -128,7 +140,7 @@ export default function TakeTest() {
                 <View key={e.u} style={[s.lbRow, me && { backgroundColor: "#fff3cd" }]}>
                   <Text style={s.lbRk}>{rk === 1 ? "🥇" : rk === 2 ? "🥈" : rk === 3 ? "🥉" : `#${rk}`}</Text>
                   <Text style={{ flex: 1, color: C.text, fontWeight: me ? "900" : "600" }}>{me ? "Aap" : e.n}</Text>
-                  <Text style={{ fontWeight: "900", color: C.green }}>{e.r}/{lb.total}</Text>
+                  <Text style={{ fontWeight: "900", color: C.green }}>{(test.marksPerQ ?? 1) === 1 ? `${e.r}/${lb.total}` : `${marksOf(e.r, lb.total, test.marksPerQ).got} ank`} • {marksOf(e.r, lb.total).pct}%</Text>
                 </View>
               );
             })}

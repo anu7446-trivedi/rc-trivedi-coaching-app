@@ -1,7 +1,7 @@
 import React from "react";
 import { Text, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
-import { deleteResult, fmtDate, getItem, getResultsForTest, getTestKey, score } from "../../lib/db";
+import { deleteResult, fmtDate, getItem, getResultsForTest, getTestKey, marksOf, score } from "../../lib/db";
 import { useLoad } from "../../lib/useLoad";
 import { Btn, Card, Empty, Loading, Screen, Sub, confirm } from "../../components/ui";
 import { C } from "../../lib/theme";
@@ -33,7 +33,7 @@ export default function TestResults() {
             <Text style={{ fontWeight: "800", color: C.text }}>{r.studentName}</Text>
             <Text style={{ color: C.sub, fontSize: 11 }}>✅{r.sc.right} ❌{r.sc.wrong} ⏭{r.sc.skipped} • {fmtDate(r.submittedAt)}</Text>
           </View>
-          <Text style={{ fontWeight: "900", fontSize: 18, color: C.green }}>{r.sc.right}/{r.sc.total}</Text>
+          <Text style={{ fontWeight: "900", fontSize: 16, color: C.green, textAlign: "right" }}>{marksOf(r.sc.right, r.sc.total, data.test?.marksPerQ ?? 1).got}/{marksOf(r.sc.right, r.sc.total, data.test?.marksPerQ ?? 1).max}{"\n"}{marksOf(r.sc.right, r.sc.total).pct}%</Text>
           <Btn small outline color={C.red} title="Dobara" onPress={() => confirm("Dobara test dene dein?", `${r.studentName} ka result hat jayega.`, async () => { await deleteResult(r.id); reload(); })} />
         </View>
       ))}

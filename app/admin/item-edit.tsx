@@ -60,6 +60,7 @@ export default function ItemEdit() {
   const [omr, setOmr] = useState(false);
   const [keyText, setKeyText] = useState("");
   const [omrCount, setOmrCount] = useState("80");
+  const [perQ, setPerQ] = useState("1");
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
 
@@ -70,7 +71,7 @@ export default function ItemEdit() {
       const it = await getItem(cid, id);
       if (it) {
         setType(it.type); setPrevType(it.type); setTitle(it.title); setSection(it.section ?? ""); setUrl(it.url ?? "");
-        setOrder(String(it.order ?? 10)); setDuration(String(it.durationMin ?? 30));
+        setOrder(String(it.order ?? 10)); setDuration(String(it.durationMin ?? 30)); setPerQ(String(it.marksPerQ ?? 1));
         if (it.type === "test") {
           const key = await getTestKeyFull(cid, id);
           if (it.omr) {
@@ -119,7 +120,7 @@ export default function ItemEdit() {
       await saveItem(cid, {
         title: title.trim(), type, section: section.trim() || "Anya", order: Number(order) || 10,
         ...(type === "test"
-          ? { questions, durationMin: Number(duration) || 30, omr, ...(omr ? { url: url.trim() } : {}) }
+          ? { questions, durationMin: Number(duration) || 30, omr, marksPerQ: Number(perQ.replace(",", ".")) || 1, ...(omr ? { url: url.trim() } : {}) }
           : { url: url.trim() }),
       }, id, prevType);
       notify("Save ho gaya ✓");
@@ -194,6 +195,8 @@ export default function ItemEdit() {
               </>
             ) : null}
             <Input label="Samay (minute)" keyboardType="numeric" value={duration} onChangeText={setDuration} />
+            <Input label={`Har prashn ke ank (kul: ${Math.round((Number(perQ.replace(",", ".")) || 1) * (omr ? Number(omrCount) || 0 : qs.filter((q) => q.q.trim() || q.img).length) * 100) / 100} ank)`}
+              keyboardType="decimal-pad" value={perQ} onChangeText={setPerQ} placeholder="jaise 1.25" />
           </>
         )}
         <Input label="Kram (chhota number pehle)" keyboardType="numeric" value={order} onChangeText={setOrder} />

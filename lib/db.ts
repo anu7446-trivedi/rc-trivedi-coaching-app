@@ -43,6 +43,8 @@ export type Item = {
   order: number; durationMin?: number; questions?: Question[]; createdAt?: TS;
   /** true = "PDF Paper + OMR" test: paper url me PDF hai, student OMR me A/B/C/D bharta hai */
   omr?: boolean;
+  /** Har prashn ke ank (jaise 1.25 → 80 prashn = 100 ank). Na ho to 1. */
+  marksPerQ?: number;
 };
 /** Uttar kunji text (jaise "BCAD..." ya "1-B 2-C 3.A") se [1,2,0,3,...] banao */
 export function parseAnswerKey(text: string): number[] {
@@ -333,6 +335,11 @@ export function rankOf(lb: Leaderboard, uid: string) {
   const me = lb.entries.find((e) => e.u === uid);
   if (!me) return null;
   return { rank: lb.entries.filter((e) => e.r > me.r).length + 1, of: lb.entries.length };
+}
+/** Ank aur pratishat */
+export function marksOf(right: number, total: number, perQ = 1) {
+  const m = (n: number) => Math.round(n * perQ * 100) / 100;
+  return { got: m(right), max: m(total), pct: total ? Math.round((right / total) * 1000) / 10 : 0 };
 }
 export function score(answers: (number | null)[], key: number[]) {
   let right = 0, wrong = 0;
