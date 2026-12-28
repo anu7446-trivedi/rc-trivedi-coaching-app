@@ -1,10 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Dimensions, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Paths } from "expo-file-system";
+import Pdf from "react-native-pdf";
+import { ref, writeToFile } from "@react-native-firebase/storage";
+import { storage } from "../../lib/firebase";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { usePreventScreenCapture } from "expo-screen-capture";
 import { useAuth } from "../../lib/auth";
 import { maybeAskForRating } from "../../lib/rate";
-import { getItem, getLeaderboard, getMyResult, getTestKeyFull, Item, Leaderboard, rankOf, Result, score, submitResult } from "../../lib/db";
+import { getItem, getLeaderboard, getMyResult, getTestKeyFull, Item, storagePathOf, Leaderboard, rankOf, Result, score, submitResult } from "../../lib/db";
 import { Btn, Card, Loading, Screen, confirm, notify } from "../../components/ui";
 import { C } from "../../lib/theme";
 
@@ -17,12 +21,25 @@ export default function TakeTest() {
   const [key, setKey] = useState<number[] | null>(null);
   const [sols, setSols] = useState<string[]>([]);
   const [lb, setLb] = useState<Leaderboard | null>(null);
+  const [paper, setPaper] = useState<string | null>(null); // OMR test: phone me aayi PDF
+  const [paperErr, setPaperErr] = useState<string | null>(null);
+  const [view, setView] = useState<"paper" | "omr">("paper");
   const [started, setStarted] = useState(false);
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [left, setLeft] = useState(0);
   const [busy, setBusy] = useState(false);
   const [ready, setReady] = useState(false);
   const submitted = useRef(false);
+
+  const loadPaper = async (t: Item) => {
+    try {
+      const sp = storagePathOf(t.url);
+      if (!sp) throw new Error("Paper nahi mila.");
+      const dest = `${Paths.cache.uri.replace(/^file:\/\//, "").replace(/\/$/, "")}/paper_${iid}.pdf`;
+      await writeToFile(ref(storage, sp), dest);
+      setPaper(`file://${dest}`);
+    } catch (e: any) { setPaperErr(e?.message ?? "Paper khul nahi paya"); }
+  };
 
   const loadResult = async () => {
     if (!student) return;
@@ -45,6 +62,7 @@ export default function TakeTest() {
       const t = await getItem(cid, iid).catch(() => null);
       setTest(t);
       if (t) setAnswers((t.questions ?? []).map(() => null));
+      if (t?.omr) loadPaper(t);
       await loadResult();
       setReady(true);
     })();
@@ -116,7 +134,32 @@ export default function TakeTest() {
             })}
           </Card>
         ) : null}
-        {questions.map((q, i) => {
+        {test.omr ? (
+          <Card>
+            <Text style={{ fontWeight: "900", fontSize: 16, color: C.navy, marginBottom: 8 }}>📋 Aapki OMR jaanch</Text>
+            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+              {questions.map((_, i) => {
+                const mine = result.answers[i], right = key?.[i];
+                const ok = mine != null && mine === right;
+                return (
+                  <View key={i} style={[s.omrRes, { backgroundColor: mine == null ? "#f1f5f9" : ok ? "#e3f6ea" : "#fdecea" }]}>
+                    <Text style={{ fontWeight: "900", color: C.text, fontSize: 12 }}>{i + 1}</Text>
+                    <Text style={{ fontSize: 12, color: ok ? C.green : C.red, fontWeight: "800" }}>
+                      {mine == null ? "–" : String.fromCharCode(65 + mine)}{!ok && right != null ? ` → ${String.fromCharCode(65 + right)}` : " ✓"}
+                    </Text>
+                  </View>
+                );
+              })}
+            </View>
+            <Text style={{ color: C.sub, fontSize: 12, marginTop: 8 }}>Hara = sahi, Laal = galat (→ sahi uttar), Grey = chhoda</Text>
+          </Card>
+        ) : null}
+        {test.omr && paper ? (
+          <View style={{ height: Dimensions.get("window").height * 0.7, borderRadius: 12, overflow: "hidden", marginBottom: 12 }}>
+            <Pdf source={{ uri: paper }} style={{ flex: 1, backgroundColor: "#e9edf3" }} trustAllCerts={false} />
+          </View>
+        ) : null}
+        {!test.omr && questions.map((q, i) => {
           const mine = result.answers[i];
           const right = key?.[i];
           return (
@@ -158,7 +201,16 @@ export default function TakeTest() {
           <Text style={s.info}>⚠️ Test sirf ek baar diya ja sakta hai.</Text>
           <Text style={s.info}>⚠️ Time khatam hone par apne aap submit hoga.</Text>
         </Card>
-        <Btn title="Test Shuru Karein" icon="play" onPress={() => { setLeft((test.durationMin || 30) * 60); setStarted(true); }} />
+        {test.omr ? (
+          <Card>
+            <Text style={s.info}>📄 Upar paper dikhega, neeche "✏️ OMR" dabakar har prashn ka A/B/C/D gola bharein.</Text>
+            <Text style={s.info}>🔁 Paper aur OMR ke beech kabhi bhi aa-ja sakte hain, ghadi chalti rahegi.</Text>
+            {!paper && !paperErr ? <Text style={[s.info, { color: C.orange }]}>⏳ Paper download ho raha hai…</Text> : null}
+            {paperErr ? <Text style={[s.info, { color: C.red }]}>{paperErr}</Text> : null}
+          </Card>
+        ) : null}
+        <Btn title="Test Shuru Karein" icon="play" disabled={!!test.omr && !paper}
+          onPress={() => { setLeft((test.durationMin || 30) * 60); setStarted(true); setView("paper"); }} />
       </Screen>
     );
   }
@@ -167,6 +219,42 @@ export default function TakeTest() {
   const mm = String(Math.floor(left / 60)).padStart(2, "0");
   const ss = String(left % 60).padStart(2, "0");
   const attempted = answers.filter((a) => a != null).length;
+  if (test.omr) {
+    return (
+      <View style={{ flex: 1, backgroundColor: "#e9edf3" }}>
+        <Stack.Screen options={{ title: `⏱ ${mm}:${ss}`, headerBackVisible: false, gestureEnabled: false }} />
+        <View style={s.bar}>
+          <Text style={s.barT}>Bhare: {attempted}/{questions.length}</Text>
+          <Text style={[s.barT, left < 300 && { color: "#ffb4b4" }]}>⏱ {Math.floor(left / 3600) ? `${Math.floor(left / 3600)}:` : ""}{String(Math.floor((left % 3600) / 60)).padStart(2, "0")}:{ss}</Text>
+        </View>
+        <View style={s.tabs}>
+          <Pressable style={[s.tab, view === "paper" && s.tabOn]} onPress={() => setView("paper")}><Text style={[s.tabT, view === "paper" && { color: "#fff" }]}>📄 Paper</Text></Pressable>
+          <Pressable style={[s.tab, view === "omr" && s.tabOn]} onPress={() => setView("omr")}><Text style={[s.tabT, view === "omr" && { color: "#fff" }]}>✏️ OMR ({attempted}/{questions.length})</Text></Pressable>
+        </View>
+        <View style={{ flex: 1, display: view === "paper" ? "flex" : "none" }}>
+          {paper ? <Pdf source={{ uri: paper }} style={{ flex: 1, backgroundColor: "#e9edf3" }} trustAllCerts={false} /> : <ActivityIndicator style={{ marginTop: 40 }} />}
+        </View>
+        <ScrollView style={{ flex: 1, display: view === "omr" ? "flex" : "none" }} contentContainerStyle={{ padding: 12, paddingBottom: 40 }}>
+          {questions.map((_, i) => (
+            <View key={i} style={s.omrRow}>
+              <Text style={s.omrNo}>{i + 1}.</Text>
+              {[0, 1, 2, 3].map((j) => {
+                const on = answers[i] === j;
+                return (
+                  <Pressable key={j} hitSlop={6} style={[s.bubble, on && s.bubbleOn]}
+                    onPress={() => setAnswers((a) => a.map((v, k) => (k === i ? (v === j ? null : j) : v)))}>
+                    <Text style={[s.bubbleT, on && { color: "#fff" }]}>{String.fromCharCode(65 + j)}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ))}
+          <Btn title="Submit Paper" icon="checkmark-done" color={C.green} loading={busy}
+            onPress={() => confirm("Paper submit karein?", `${attempted}/${questions.length} prashn bhare hain. Submit ke baad badal nahi sakte.`, doSubmit)} />
+        </ScrollView>
+      </View>
+    );
+  }
   return (
     <View style={{ flex: 1 }}>
       <Stack.Screen options={{ title: `⏱ ${mm}:${ss}`, headerBackVisible: false, gestureEnabled: false }} />
@@ -214,6 +302,16 @@ const s = StyleSheet.create({
   optT: { color: C.text, fontSize: 14 },
   lbRow: { flexDirection: "row", alignItems: "center", paddingVertical: 8, paddingHorizontal: 6, borderRadius: 8 },
   lbRk: { width: 40, fontWeight: "900", fontSize: 15, color: C.navy },
+  tabs: { flexDirection: "row", backgroundColor: "#fff" },
+  tab: { flex: 1, paddingVertical: 10, alignItems: "center", borderBottomWidth: 3, borderBottomColor: "transparent" },
+  tabOn: { backgroundColor: C.navy, borderBottomColor: C.gold },
+  tabT: { fontWeight: "900", color: C.navy },
+  omrRow: { flexDirection: "row", alignItems: "center", backgroundColor: "#fff", borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, marginBottom: 6 },
+  omrNo: { width: 38, fontWeight: "900", color: C.navy },
+  bubble: { width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: "#94a3b8", alignItems: "center", justifyContent: "center", marginHorizontal: 8 },
+  bubbleOn: { backgroundColor: "#111827", borderColor: "#111827" },
+  bubbleT: { fontWeight: "900", color: "#475569" },
+  omrRes: { width: "19%", margin: "0.5%", borderRadius: 8, paddingVertical: 5, alignItems: "center" },
   qImg: { width: "100%", height: 200, borderRadius: 8, marginBottom: 10, backgroundColor: "#f8fafc" },
   oImg: { width: "100%", height: 90, marginTop: 6, borderRadius: 6, backgroundColor: "#fff" },
   sol: { backgroundColor: "#fff8e1", borderRadius: 10, padding: 10, marginTop: 4, borderLeftWidth: 4, borderLeftColor: C.gold },

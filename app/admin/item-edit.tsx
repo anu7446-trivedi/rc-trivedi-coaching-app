@@ -3,7 +3,7 @@ import { Image, Pressable, Text, View } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import * as DocumentPicker from "expo-document-picker";
-import { getItem, getItems, getTestKeyFull, ItemType, Question, saveItem, storagePathOf, uploadFile, uploadImage } from "../../lib/db";
+import { getItem, getItems, getTestKeyFull, ItemType, Question, saveItem, storagePathOf, uploadFile, uploadImage, parseAnswerKey, omrQuestions } from "../../lib/db";
 import { Btn, Card, Chip, Input, Label, Loading, Screen, Sub, confirm, notify } from "../../components/ui";
 import { C } from "../../lib/theme";
 
@@ -57,6 +57,9 @@ export default function ItemEdit() {
   const [qs, setQs] = useState<Question[]>([blank()]);
   const [bulk, setBulk] = useState("");
   const [showBulk, setShowBulk] = useState(false);
+  const [omr, setOmr] = useState(false);
+  const [keyText, setKeyText] = useState("");
+  const [omrCount, setOmrCount] = useState("80");
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
 
@@ -70,6 +73,10 @@ export default function ItemEdit() {
         setOrder(String(it.order ?? 10)); setDuration(String(it.durationMin ?? 30));
         if (it.type === "test") {
           const key = await getTestKeyFull(cid, id);
+          if (it.omr) {
+            setOmr(true); setOmrCount(String(it.questions?.length ?? 80));
+            setKeyText((key?.answers ?? []).map((a) => String.fromCharCode(65 + a)).join(""));
+          }
           setQs((it.questions ?? []).map((q, i) => ({ ...q, answer: key?.answers[i] ?? 0, sol: key?.sols[i] ?? "" })));
         }
       }
@@ -93,7 +100,14 @@ export default function ItemEdit() {
   const save = async () => {
     if (!title.trim()) return notify("Title likhein");
     let questions: Question[] | undefined;
-    if (type === "test") {
+    if (type === "test" && omr) {
+      if (!storagePathOf(url)) return notify("Pehle paper ki PDF upload karein");
+      const key = parseAnswerKey(keyText);
+      const n = Number(omrCount) || 0;
+      if (n < 1) return notify("Prashnon ki sankhya likhein");
+      if (key.length !== n) return notify("Uttar kunji poori nahi", `Aapne ${n} prashn likhe hain, par uttar ${key.length} mile. Har prashn ka A/B/C/D likhein.`);
+      questions = omrQuestions(key);
+    } else if (type === "test") {
       questions = qs.filter((q) => q.q.trim() || q.img);
       if (!questions.length) return notify("Kam se kam 1 prashn daalein");
       const has = (q: Question, j: number) => !!(q.options[j]?.trim() || q.optImgs?.[j]);
@@ -104,7 +118,9 @@ export default function ItemEdit() {
     try {
       await saveItem(cid, {
         title: title.trim(), type, section: section.trim() || "Anya", order: Number(order) || 10,
-        ...(type === "test" ? { questions, durationMin: Number(duration) || 30 } : { url: url.trim() }),
+        ...(type === "test"
+          ? { questions, durationMin: Number(duration) || 30, omr, ...(omr ? { url: url.trim() } : {}) }
+          : { url: url.trim() }),
       }, id, prevType);
       notify("Save ho gaya ✓");
       router.back();
@@ -150,12 +166,40 @@ export default function ItemEdit() {
             )}
           </>
         ) : (
-          <Input label="Samay (minute)" keyboardType="numeric" value={duration} onChangeText={setDuration} />
+          <>
+            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+              <Chip label="✍️ Likhe hue prashn" active={!omr} onPress={() => setOmr(false)} />
+              <Chip label="📄 PDF Paper + OMR" active={omr} onPress={() => { setOmr(true); if (duration === "30") setDuration("120"); }} />
+            </View>
+            {omr ? (
+              <>
+                <Sub>Model paper ki PDF lagayein. Student paper dekhega aur OMR me A/B/C/D bharega. Ghadi khatam hote hi paper apne aap submit hoga, rank bhi milegi.</Sub>
+                <Btn title={uploading ? "Upload ho raha hai…" : storagePathOf(url) ? "✓ Paper laga hai — badalne ke liye dabayein" : "📎 Paper ki PDF chunein"}
+                  icon="cloud-upload-outline" color={storagePathOf(url) ? C.green : C.blue} loading={uploading} onPress={async () => {
+                    const r = await DocumentPicker.getDocumentAsync({ type: ["application/pdf"], copyToCacheDirectory: true });
+                    if (r.canceled || !r.assets?.[0]) return;
+                    const f = r.assets[0];
+                    if ((f.size ?? 0) > 25 * 1024 * 1024) return notify("File bahut badi hai", "25 MB se chhoti PDF chunein.");
+                    setUploading(true);
+                    try {
+                      setUrl(await uploadFile(f.uri, `materials/${cid}`, f.name || "paper.pdf", "application/pdf"));
+                      if (!title.trim()) setTitle((f.name || "").replace(/\.[a-z0-9]+$/i, ""));
+                      notify("Paper upload ho gaya ✓", "Ab uttar kunji likh kar 'Save Karein' dabayein.");
+                    } catch (e: any) { notify("Upload nahi hua", e?.message); }
+                    finally { setUploading(false); }
+                  }} />
+                <Input label="Kul prashn" keyboardType="numeric" value={omrCount} onChangeText={setOmrCount} />
+                <Input label={`Uttar kunji (${parseAnswerKey(keyText).length}/${Number(omrCount) || 0} likhe)`} value={keyText} onChangeText={setKeyText}
+                  autoCapitalize="characters" multiline placeholder={"jaise: BCADBBAC…  ya  1-B 2-C 3-A …"} style={{ minHeight: 70 }} />
+              </>
+            ) : null}
+            <Input label="Samay (minute)" keyboardType="numeric" value={duration} onChangeText={setDuration} />
+          </>
         )}
         <Input label="Kram (chhota number pehle)" keyboardType="numeric" value={order} onChangeText={setOrder} />
       </Card>
 
-      {type === "test" ? (
+      {type === "test" && !omr ? (
         <>
       <Btn title={showBulk ? "Bulk paste band karein" : "📋 Ek saath kai prashn paste karein"} outline onPress={() => setShowBulk(!showBulk)} />
       {showBulk ? (

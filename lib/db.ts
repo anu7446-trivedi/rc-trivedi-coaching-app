@@ -41,7 +41,16 @@ export type Question = { q: string; options: string[]; answer?: number; img?: st
 export type Item = {
   id: string; courseId: string; title: string; type: ItemType; url?: string; section?: string;
   order: number; durationMin?: number; questions?: Question[]; createdAt?: TS;
+  /** true = "PDF Paper + OMR" test: paper url me PDF hai, student OMR me A/B/C/D bharta hai */
+  omr?: boolean;
 };
+/** Uttar kunji text (jaise "BCAD..." ya "1-B 2-C 3.A") se [1,2,0,3,...] banao */
+export function parseAnswerKey(text: string): number[] {
+  const cleaned = text.toUpperCase().replace(/\d+\s*[).:\-]?/g, " ");
+  return (cleaned.match(/[ABCD]/g) ?? []).map((c) => c.charCodeAt(0) - 65);
+}
+export const omrQuestions = (key: number[]): Question[] =>
+  key.map((a, i) => ({ q: `Prashn ${i + 1}`, options: ["A", "B", "C", "D"], answer: a }));
 export type Enrollment = {
   id: string; uid: string; courseId: string; expiresAt: TS; source: "razorpay" | "play" | "admin";
   amount?: number; paymentId?: string; createdAt?: TS;
