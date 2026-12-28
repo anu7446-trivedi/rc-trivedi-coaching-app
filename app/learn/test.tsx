@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { usePreventScreenCapture } from "expo-screen-capture";
 import { useAuth } from "../../lib/auth";
+import { maybeAskForRating } from "../../lib/rate";
 import { getItem, getMyResult, getTestKey, Item, Result, score, submitResult } from "../../lib/db";
 import { Btn, Card, Loading, Screen, confirm, notify } from "../../components/ui";
 import { C } from "../../lib/theme";
@@ -58,6 +59,7 @@ export default function TakeTest() {
       await submitResult({ courseId: cid, itemId: iid, testTitle: test.title, studentId: student!.id, studentName: student!.name, answers });
       setStarted(false);
       await loadResult();
+      maybeAskForRating();
     } catch (e: any) {
       submitted.current = false;
       notify("Submit nahi hua", e?.message);

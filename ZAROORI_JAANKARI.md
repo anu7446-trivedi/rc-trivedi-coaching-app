@@ -170,4 +170,6 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Course page: "Course Kholein" → "▶ Open", neeche ka button phone ke buttons ke upar (ho chuka, code me).
 - Home par "Connect With Us" (YouTube, WhatsApp, Instagram, Facebook, Telegram) — links Admin → Settings me (ho chuka, code me).
 - 🔔 Phone notification: Admin → Notices me "phone par bhi bhejein" tick; server function pushNotice (laptop se deploy karna hai) (ho chuka, code me).
+- ⭐ Rating: More menu me "App ko Rate karein" + 3 test ke baad Google ka rating box (ek hi baar); Share me Play Store link (ho chuka, code me).
+- Buttons: "▶ Open" aur "Buy Now" har jagah (ho chuka, code me).
 - TODO: test ke har sawaal/option ke saath PHOTO (figure wale Reasoning/Mock sawaal) — owner ne haan kaha.

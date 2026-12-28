@@ -1,3 +1,4 @@
+import { openRatePage, PLAY_URL } from "../../lib/rate";
 import React, { useState } from "react";
 import { ActivityIndicator, Image, Linking, Pressable, Share, StyleSheet, Text, View } from "react-native";
 import * as ImagePicker from "expo-image-picker";
@@ -50,7 +51,8 @@ export default function More() {
       ) : null}
       <Row icon="logo-whatsapp" color="#25D366" title="WhatsApp par baat karein" onPress={() => st && Linking.openURL(`https://wa.me/${st.whatsapp}`)} />
       <Row icon="call-outline" title="Call karein" onPress={() => st && Linking.openURL(`tel:${st.phone}`)} />
-      <Row icon="share-social-outline" title="App share karein" onPress={() => Share.share({ message: `${st?.name ?? "RC Trivedi Coaching"} ka app — Class 6 entrance ki taiyari. Play Store par "RC Trivedi Coaching" khojein.` })} />
+      <Row icon="star-outline" color="#f5a623" title="⭐ App ko Rate karein" onPress={openRatePage} />
+      <Row icon="share-social-outline" title="App share karein" onPress={() => Share.share({ message: `${st?.name ?? "RC Trivedi Coaching"} ka app — Class 6 entrance ki taiyari. ${PLAY_URL}` })} />
       <Row icon="shield-checkmark-outline" title="Privacy Policy" onPress={() => WebBrowser.openBrowserAsync(st?.privacyUrl || PRIVACY)} />
       <Btn title="Logout" icon="log-out-outline" outline color={C.red} onPress={logout} />
       <Text style={{ textAlign: "center", color: C.red, marginTop: 18, textDecorationLine: "underline" }}
