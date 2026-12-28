@@ -10,11 +10,14 @@ type TS = { toMillis(): number; toDate(): Date };
 
 // ---------- Types ----------
 export type Banner = { imageUrl: string; courseId?: string };
+/** Home page "Hamare Toppers" — admin Settings se */
+export type Topper = { name: string; photo?: string; result: string; detail?: string; quote?: string };
 export type Settings = {
   name: string; tagline: string; address: string; phone: string; whatsapp: string;
   upiId: string; upiName: string; about: string; courses: string[]; banners: Banner[];
   privacyUrl?: string;
   /** Home par "Connect With Us" — khaali chhodne par wo button nahi dikhega */
+  toppers?: Topper[];
   youtubeUrl?: string; instagramUrl?: string; facebookUrl?: string; telegramUrl?: string;
   /** Home page par "Owner" card */
   ownerName?: string; ownerTitle?: string; ownerPhoto?: string; ownerMessage?: string;

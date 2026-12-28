@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Image, View } from "react-native";
 import * as ImagePicker from "expo-image-picker";
-import { Course, getCourses, getSettings, saveSettings, Settings, uploadImage } from "../../lib/db";
+import { Course, getCourses, getSettings, saveSettings, Settings, uploadImage, Topper } from "../../lib/db";
 import { Btn, Card, Chip, Input, Label, Loading, Screen, Sub, notify } from "../../components/ui";
 import { C } from "../../lib/theme";
 
@@ -64,6 +64,31 @@ export default function AppSettings() {
         <Input label="Pad / Title" value={s.ownerTitle ?? ""} onChangeText={set("ownerTitle")} placeholder="Owner — RC Trivedi Coaching Center" />
         <Input label="Sandesh (chhota)" value={s.ownerMessage ?? ""} onChangeText={set("ownerMessage")} multiline />
         <Sub>Naam khaali karne par ye dabba home page se hat jayega.</Sub>
+      </Card>
+      <Card>
+        <Label>🏆 Hamare Toppers (home page par)</Label>
+        <Sub>Jin bachchon ka chayan hua ya achhe number aaye — photo, naam aur result. Parents ka bharosa badhta hai. (Bachche/parents ki anumati se hi lagayein.)</Sub>
+        {(s.toppers ?? []).map((tp, i) => {
+          const setT = (k: keyof Topper) => (v: string) => setS({ ...s, toppers: (s.toppers ?? []).map((x, j) => (j === i ? { ...x, [k]: v } : x)) });
+          return (
+            <View key={i} style={{ marginBottom: 12, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 8 }}>
+              {tp.photo ? <Image source={{ uri: tp.photo }} style={{ width: 80, height: 80, borderRadius: 40, alignSelf: "center", marginBottom: 6 }} /> : null}
+              <Btn small outline icon="person-circle-outline" title={tp.photo ? "Photo badlein" : "Photo lagayein"} loading={uploading} onPress={async () => {
+                const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.7, allowsEditing: true, aspect: [1, 1] });
+                if (r.canceled) return;
+                setUploading(true);
+                try { setT("photo")(await uploadImage(r.assets[0].uri, "toppers")); } catch (e: any) { notify("Upload nahi hua", e?.message); } finally { setUploading(false); }
+              }} />
+              <Input label="Naam" value={tp.name} onChangeText={setT("name")} placeholder="jaise: Adarsh Trivedi" />
+              <Input label="Result" value={tp.result} onChangeText={setT("result")} placeholder="jaise: JNV Selected / 94 Marks" />
+              <Input label="Detail (optional)" value={tp.detail ?? ""} onChangeText={setT("detail")} placeholder="jaise: JNV Barabanki, 2026" />
+              <Input label="Unke shabd (optional)" value={tp.quote ?? ""} onChangeText={setT("quote")} multiline />
+              <Btn small outline color={C.red} title="Hatayein" onPress={() => setS({ ...s, toppers: (s.toppers ?? []).filter((_, j) => j !== i) })} />
+            </View>
+          );
+        })}
+        <Btn title="+ Naya Topper" icon="trophy-outline" outline onPress={() => setS({ ...s, toppers: [...(s.toppers ?? []), { name: "", result: "" }] })} />
+        <Sub>Badlav ke baad neeche "Save Karein" dabayein.</Sub>
       </Card>
       <Card>
         <Label>🖼️ Home Page Banners</Label>

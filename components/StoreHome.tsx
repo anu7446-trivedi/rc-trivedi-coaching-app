@@ -103,6 +103,28 @@ export default function StoreHome() {
         </View>
       ) : null}
 
+      {st?.toppers?.filter((x) => x.name?.trim()).length ? (
+        <>
+          <Text style={s.h}>🏆 Hamare Toppers</Text>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16, paddingLeft: 16 }}>
+            {st.toppers.filter((x) => x.name?.trim()).map((tp, i) => (
+              <View key={i} style={s.topper}>
+                {tp.photo ? <Image source={{ uri: tp.photo }} style={s.topperImg} /> : (
+                  <View style={[s.topperImg, { backgroundColor: C.gold, alignItems: "center", justifyContent: "center" }]}>
+                    <Text style={{ fontSize: 28, fontWeight: "900", color: C.navy }}>{tp.name.charAt(0)}</Text>
+                  </View>
+                )}
+                <Text style={s.topperName} numberOfLines={1}>{tp.name}</Text>
+                <Text style={s.topperRes} numberOfLines={2}>{tp.result}</Text>
+                {tp.detail ? <Text style={s.topperDet} numberOfLines={1}>{tp.detail}</Text> : null}
+                {tp.quote ? <Text style={s.topperQ} numberOfLines={3}>“{tp.quote}”</Text> : null}
+              </View>
+            ))}
+            <View style={{ width: 24 }} />
+          </ScrollView>
+        </>
+      ) : null}
+
       {featured.length ? (
         <>
           <Text style={s.h}>⭐ Featured Courses</Text>
@@ -134,6 +156,12 @@ export default function StoreHome() {
 }
 
 const s = StyleSheet.create({
+  topper: { width: 170, backgroundColor: "#fff", borderRadius: 16, padding: 12, marginRight: 12, alignItems: "center", borderWidth: 1, borderColor: C.border },
+  topperImg: { width: 76, height: 76, borderRadius: 38, borderWidth: 3, borderColor: C.gold, marginBottom: 6 },
+  topperName: { fontWeight: "900", color: C.text, fontSize: 15 },
+  topperRes: { fontWeight: "900", color: C.green, fontSize: 14, textAlign: "center", marginTop: 2 },
+  topperDet: { color: C.sub, fontSize: 11, marginTop: 2 },
+  topperQ: { color: C.text, fontSize: 12, fontStyle: "italic", textAlign: "center", marginTop: 6 },
   social: { backgroundColor: "#fff", borderRadius: 16, padding: 14, marginTop: 14, borderWidth: 1, borderColor: C.border },
   socialH: { fontWeight: "900", fontSize: 17, color: C.text, marginBottom: 8 },
   socialIc: { width: 56, height: 56, borderRadius: 16, alignItems: "center", justifyContent: "center" },
