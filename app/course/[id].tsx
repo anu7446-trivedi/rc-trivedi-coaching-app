@@ -129,7 +129,7 @@ export default function CourseDetail() {
             : buy())}
           style={[s.buy, busy && { opacity: 0.6 }, canOpen && { backgroundColor: C.green }]}
         >
-          <Text style={s.buyT}>{busy ? "Ruko…" : canOpen ? "▶ Open" : buyOff ? "📞 Sampark Karein" : "Buy Now"}</Text>
+          <Text style={s.buyT}>{busy ? "Ruko…" : canOpen ? "▶ Open" : buyOff ? "📞 Sampark Karein" : "Buy"}</Text>
         </Pressable>
       </View>
     </View>

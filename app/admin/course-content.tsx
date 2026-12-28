@@ -33,7 +33,7 @@ export default function CourseContent() {
             {it.section || "Anya"}{it.type === "test" ? ` • ${it.questions?.length ?? 0} prashn • ${it.durationMin} min` : ""}
           </Text>
           <View style={{ flexDirection: "row", gap: 6, flexWrap: "wrap" }}>
-            <Btn small outline title="Kholein" onPress={() => openItem(it)} />
+            <Btn small outline title="▶ Open" onPress={() => openItem(it)} />
             <Btn small outline title="Edit" onPress={() => router.push({ pathname: "/admin/item-edit", params: { cid, id: it.id } })} />
             {it.type === "test" ? <Btn small title="Results" onPress={() => router.push({ pathname: "/admin/test-results", params: { cid, iid: it.id } })} /> : null}
             <Btn small outline color={C.red} title="Delete" onPress={() => confirm("Hatayein?", it.title, async () => { await deleteItem(cid, it); reload(); })} />

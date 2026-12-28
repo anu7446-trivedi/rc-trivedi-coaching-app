@@ -110,7 +110,7 @@ export function CourseCard({ course, owned, wide }: { course: Course; owned?: bo
         {course.subtitle ? <Text style={s.sub} numberOfLines={1}>{course.subtitle}</Text> : null}
         <View style={{ height: 8 }} />
         {owned ? <Text style={[s.price, { color: C.green }]}>✓ Aapka course</Text> : <PriceLine course={course} />}
-        <View style={s.btn}><Text style={s.btnT}>{owned || isFree(course) ? "Course kholein" : "Abhi khareedein"}</Text></View>
+        <View style={s.btn}><Text style={s.btnT}>{owned || isFree(course) ? "▶ Open" : "Buy"}</Text></View>
       </View>
     </Pressable>
   );

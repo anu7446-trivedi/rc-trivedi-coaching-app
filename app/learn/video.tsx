@@ -25,7 +25,7 @@ export default function Video() {
         <Text style={{ color: C.sub, marginBottom: 10 }}>Ye video bahar ke player me khulega.</Text>
       )}
       <Text style={{ fontSize: 18, fontWeight: "900", color: C.text, marginVertical: 12 }}>{title}</Text>
-      <Btn title="Bahar (YouTube) me kholein" icon="open-outline" outline onPress={() => WebBrowser.openBrowserAsync(url)} />
+      <Btn title="YouTube me Open" icon="open-outline" outline onPress={() => WebBrowser.openBrowserAsync(url)} />
     </Screen>
   );
 }
