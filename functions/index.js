@@ -194,3 +194,38 @@ exports.pushNotice = onDocumentCreated("notices/{id}", async (event) => {
     await event.data.ref.update({ pushError: String(e && e.message || e) }).catch(() => {});
   }
 });
+
+// =====================================================================
+//  rankResult: student test submit kare to server number ginta hai aur
+//  "leaderboards/{itemId}" me sabke number rakhta hai — usi se Rank dikhti hai.
+//  Number server par ginte hain, isliye koi apna score badal nahi sakta.
+// =====================================================================
+const firstName = (n) => {
+  const p = String(n || "Student").trim().split(/\s+/);
+  return (p[0] + (p[1] ? " " + p[1][0] + "." : "")).slice(0, 24);
+};
+const countRight = (answers, key) => (key || []).reduce((s, k, i) => s + (answers && answers[i] === k ? 1 : 0), 0);
+
+exports.rankResult = onDocumentCreated("results/{id}", async (event) => {
+  const r = event.data && event.data.data();
+  if (!r || !r.itemId || !r.courseId) return;
+  const keySnap = await db.doc(`courses/${r.courseId}/keys/${r.itemId}`).get();
+  const key = keySnap.exists ? keySnap.data().answers || [] : [];
+  const lbRef = db.doc(`leaderboards/${r.itemId}`);
+  await db.runTransaction(async (tx) => {
+    const lb = await tx.get(lbRef);
+    let entries = lb.exists ? lb.data().entries || [] : null;
+    if (!entries) {
+      // Pehli baar: is test ke purane sab results se leaderboard bana do.
+      const all = await tx.get(db.collection("results").where("itemId", "==", r.itemId));
+      entries = all.docs.map((d) => {
+        const x = d.data();
+        return { u: x.studentId, n: firstName(x.studentName), r: countRight(x.answers, key) };
+      });
+    }
+    entries = entries.filter((e) => e.u !== r.studentId);
+    entries.push({ u: r.studentId, n: firstName(r.studentName), r: countRight(r.answers, key) });
+    entries.sort((a, b) => b.r - a.r);
+    tx.set(lbRef, { itemId: r.itemId, courseId: r.courseId, total: key.length, entries, updatedAt: admin.firestore.FieldValue.serverTimestamp() });
+  });
+});

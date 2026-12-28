@@ -4,7 +4,7 @@ import { Stack, useLocalSearchParams } from "expo-router";
 import { usePreventScreenCapture } from "expo-screen-capture";
 import { useAuth } from "../../lib/auth";
 import { maybeAskForRating } from "../../lib/rate";
-import { getItem, getMyResult, getTestKeyFull, Item, Result, score, submitResult } from "../../lib/db";
+import { getItem, getLeaderboard, getMyResult, getTestKeyFull, Item, Leaderboard, rankOf, Result, score, submitResult } from "../../lib/db";
 import { Btn, Card, Loading, Screen, confirm, notify } from "../../components/ui";
 import { C } from "../../lib/theme";
 
@@ -16,6 +16,7 @@ export default function TakeTest() {
   const [result, setResult] = useState<Result | null>(null);
   const [key, setKey] = useState<number[] | null>(null);
   const [sols, setSols] = useState<string[]>([]);
+  const [lb, setLb] = useState<Leaderboard | null>(null);
   const [started, setStarted] = useState(false);
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [left, setLeft] = useState(0);
@@ -27,7 +28,16 @@ export default function TakeTest() {
     if (!student) return;
     const r = await getMyResult(iid, student.id);
     setResult(r);
-    if (r) { const k = await getTestKeyFull(cid, iid); setKey(k?.answers ?? null); setSols(k?.sols ?? []); }
+    if (r) {
+      const k = await getTestKeyFull(cid, iid); setKey(k?.answers ?? null); setSols(k?.sols ?? []);
+      // Rank server par banti hai — abhi submit kiya ho to 2-3 second lag sakte hain.
+      const me = student.id;
+      for (let i = 0; i < 4; i++) {
+        const l = await getLeaderboard(iid);
+        if (l && l.entries.some((e) => e.u === me)) { setLb(l); break; }
+        await new Promise((res) => setTimeout(res, 2500));
+      }
+    }
   };
 
   useEffect(() => {
@@ -84,7 +94,28 @@ export default function TakeTest() {
           <Text style={{ color: "#c8d4e6" }}>Aapka Score</Text>
           <Text style={{ color: C.gold, fontSize: 44, fontWeight: "900" }}>{sc ? `${sc.right}/${sc.total}` : "—"}</Text>
           {sc ? <Text style={{ color: "#fff" }}>✅ Sahi {sc.right}   ❌ Galat {sc.wrong}   ⏭ Chhoda {sc.skipped}</Text> : null}
+          {lb && rankOf(lb, student.id) ? (
+            <Text style={{ color: "#fff", fontSize: 18, fontWeight: "900", marginTop: 8 }}>
+              🏆 Aapki Rank: {rankOf(lb, student.id)!.rank} / {rankOf(lb, student.id)!.of}
+            </Text>
+          ) : <Text style={{ color: "#c8d4e6", fontSize: 12, marginTop: 6 }}>Rank aa rahi hai…</Text>}
         </Card>
+        {lb && lb.entries.length > 1 ? (
+          <Card>
+            <Text style={{ fontWeight: "900", fontSize: 16, color: C.navy, marginBottom: 6 }}>🥇 Toppers</Text>
+            {lb.entries.slice(0, 10).map((e) => {
+              const rk = lb.entries.filter((x) => x.r > e.r).length + 1;
+              const me = e.u === student.id;
+              return (
+                <View key={e.u} style={[s.lbRow, me && { backgroundColor: "#fff3cd" }]}>
+                  <Text style={s.lbRk}>{rk === 1 ? "🥇" : rk === 2 ? "🥈" : rk === 3 ? "🥉" : `#${rk}`}</Text>
+                  <Text style={{ flex: 1, color: C.text, fontWeight: me ? "900" : "600" }}>{me ? "Aap" : e.n}</Text>
+                  <Text style={{ fontWeight: "900", color: C.green }}>{e.r}/{lb.total}</Text>
+                </View>
+              );
+            })}
+          </Card>
+        ) : null}
         {questions.map((q, i) => {
           const mine = result.answers[i];
           const right = key?.[i];
@@ -181,6 +212,8 @@ const s = StyleSheet.create({
   optRight: { backgroundColor: "#e3f6ea", borderColor: C.green },
   optWrong: { backgroundColor: "#fdecea", borderColor: C.red },
   optT: { color: C.text, fontSize: 14 },
+  lbRow: { flexDirection: "row", alignItems: "center", paddingVertical: 8, paddingHorizontal: 6, borderRadius: 8 },
+  lbRk: { width: 40, fontWeight: "900", fontSize: 15, color: C.navy },
   qImg: { width: "100%", height: 200, borderRadius: 8, marginBottom: 10, backgroundColor: "#f8fafc" },
   oImg: { width: "100%", height: 90, marginTop: 6, borderRadius: 6, backgroundColor: "#fff" },
   sol: { backgroundColor: "#fff8e1", borderRadius: 10, padding: 10, marginTop: 4, borderLeftWidth: 4, borderLeftColor: C.gold },

@@ -312,6 +312,16 @@ export async function getMyResult(itemId: string, uid: string) {
 export const getResultsForStudent = (uid: string) => list<Result>("results", where("studentId", "==", uid));
 export const getResultsForTest = (itemId: string) => list<Result>("results", where("itemId", "==", itemId));
 export const deleteResult = (id: string) => deleteDoc(doc(db, "results", id));
+export type Leaderboard = { total: number; entries: { u: string; n: string; r: number }[] };
+export async function getLeaderboard(itemId: string): Promise<Leaderboard | null> {
+  try { return await one<Leaderboard & { id: string }>("leaderboards", itemId); } catch { return null; }
+}
+/** Rank (barabar number = barabar rank) */
+export function rankOf(lb: Leaderboard, uid: string) {
+  const me = lb.entries.find((e) => e.u === uid);
+  if (!me) return null;
+  return { rank: lb.entries.filter((e) => e.r > me.r).length + 1, of: lb.entries.length };
+}
 export function score(answers: (number | null)[], key: number[]) {
   let right = 0, wrong = 0;
   key.forEach((k, i) => {

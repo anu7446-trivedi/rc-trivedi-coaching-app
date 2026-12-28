@@ -97,6 +97,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Test rank list — sirf server (rankResult) likhta hai
+    match /leaderboards/{iid} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
     // Ek account ek phone: har student sirf apna session padh/likh sakta hai
     match /sessions/{uid} {
       allow read, write: if isAdmin() || (signedIn() && request.auth.uid == uid);
