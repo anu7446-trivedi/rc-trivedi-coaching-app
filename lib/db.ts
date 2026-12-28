@@ -232,9 +232,7 @@ export async function saveItem(courseId: string, it: Omit<Item, "id" | "courseId
   const r = id ? doc(db, `courses/${courseId}/items`, id) : doc(collection(db, `courses/${courseId}/items`));
   await setDoc(r, id ? data : { ...data, createdAt: serverTimestamp() }, { merge: true });
   if (answers) await setDoc(doc(db, `courses/${courseId}/keys`, r.id), { answers });
-  if (!id) await updateDoc(doc(db, "courses", courseId), { [`counts.${it.type}`]: increment(1) });
-  else if (prevType && prevType !== it.type)
-    await updateDoc(doc(db, "courses", courseId), { [`counts.${prevType}`]: increment(-1), [`counts.${it.type}`]: increment(1) });
+  await recountCourse(courseId);
   return r.id;
 }
 export async function deleteItem(courseId: string, it: Item) {
@@ -242,7 +240,14 @@ export async function deleteItem(courseId: string, it: Item) {
   const sp = storagePathOf(it.url);
   if (sp) await deleteObject(ref(storage, sp)).catch(() => {});
   if (it.type === "test") await deleteDoc(doc(db, `courses/${courseId}/keys`, it.id)).catch(() => {});
-  await updateDoc(doc(db, "courses", courseId), { [`counts.${it.type}`]: increment(-1) });
+  await recountCourse(courseId);
+}
+/** Course ke content ki ginti (video/pdf/test) asli items se dobara gin kar save karo — kabhi galat/minus na ho. */
+export async function recountCourse(courseId: string) {
+  const snap = await getDocs(collection(db, `courses/${courseId}/items`));
+  const counts: Partial<Record<ItemType, number>> = {};
+  snap.forEach((d: any) => { const ty = (d.data() as any).type as ItemType; if (ty) counts[ty] = (counts[ty] ?? 0) + 1; });
+  await updateDoc(doc(db, "courses", courseId), { counts });
 }
 
 // ---------- Enrollments (kharide hue course) ----------
