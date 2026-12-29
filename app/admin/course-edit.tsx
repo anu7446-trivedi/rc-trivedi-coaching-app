@@ -50,7 +50,7 @@ export default function CourseEdit() {
       await saveCourse({
         title: f.title.trim(), subtitle: f.subtitle.trim(), description: f.description.trim(), imageUrl: f.imageUrl,
         price, mrp: Number(f.mrp) || 0, validityDays: Number(f.validityDays) || 365, category: f.category,
-        includes: f.includes, published: f.published, featured: f.featured, order: Number(f.order) || 10,
+        includes: f.includes, published: f.published, featured: f.featured, order: f.order.trim() === "" || isNaN(Number(f.order)) ? 10 : Number(f.order),
       }, id);
       notify("Save ho gaya ✓");
       router.back();

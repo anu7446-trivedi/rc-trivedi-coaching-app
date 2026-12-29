@@ -118,7 +118,7 @@ export default function ItemEdit() {
     setBusy(true);
     try {
       await saveItem(cid, {
-        title: title.trim(), type, section: section.trim() || "Anya", order: Number(order) || 10,
+        title: title.trim(), type, section: section.trim() || "Anya", order: order.trim() === "" || isNaN(Number(order)) ? 10 : Number(order),
         ...(type === "test"
           ? { questions, durationMin: Number(duration) || 30, omr, marksPerQ: Number(perQ.replace(",", ".")) || 1, ...(omr ? { url: url.trim() } : {}) }
           : { url: url.trim() }),
