@@ -75,13 +75,13 @@ export type Payment = {
 export type Enquiry = { id: string; name: string; mobile: string; className?: string; message?: string; createdAt?: TS };
 
 export const CATEGORIES: { key: Category; label: string; short: string; color: string; icon: string }[] = [
+  { key: "free", label: "Free Mock Test & Notes", short: "🎁 FREE Material", color: "#ca8a04", icon: "gift" },
   { key: "full", label: "Sampoorn Course (Sab Vishay)", short: "Full Course", color: "#b91c1c", icon: "trophy" },
   { key: "maths", label: "Ganit (Maths)", short: "Maths", color: "#1d4ed8", icon: "calculator" },
   { key: "reasoning", label: "Reasoning (Mansik Yogyata)", short: "Reasoning", color: "#7c3aed", icon: "extension-puzzle" },
   { key: "hindi", label: "Hindi (Bhasha)", short: "Hindi", color: "#c2410c", icon: "language" },
   { key: "evs", label: "EVS / Paryavaran", short: "EVS", color: "#15803d", icon: "leaf" },
   { key: "tests", label: "Test Series", short: "Test Series", color: "#0e7490", icon: "clipboard" },
-  { key: "free", label: "Free Mock Test & Notes", short: "Free Material", color: "#ca8a04", icon: "gift" },
 ];
 export const catInfo = (c: Category) => CATEGORIES.find((x) => x.key === c) ?? { key: c, label: "Anya", short: "Anya", color: "#475569", icon: "book" };
 
