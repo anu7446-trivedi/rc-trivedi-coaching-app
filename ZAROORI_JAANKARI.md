@@ -181,3 +181,9 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - 📄 "PDF Paper + OMR" test: admin PDF + uttar kunji (BCAD…) daale; student paper + OMR, 2 ghante ghadi, auto submit, rank (ho chuka, code me).
 - Har test me "Har prashn ke ank" (jaise 1.25) + result me Ank, % aur progress bar (ho chuka, code me).
 - Topic-wise Test Series hataya: website se hata diya; owner ko app me Draft + Sampoorn se hatana + Play product Inactive.
+
+### Suraksha kaam (29 Dec 2026)
+- Admin password badla (Firebase → Reset password link). Password sirf owner ke paas.
+- Topic-wise: app me Draft, Sampoorn ke includes/description se hataya, Play product "buy" option Inactive.
+- Naya Google reviewer test account "Google Test" (5 se shuru wala test number; number + OTP owner ki diary me), saare course diye. Play Console → App content → Sign in details me update kiya.
+- Purana 9999999999 (Div) abhi chalu — version 18 approve hone ke BAAD Firebase se hatana hai.
