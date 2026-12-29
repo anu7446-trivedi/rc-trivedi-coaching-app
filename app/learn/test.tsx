@@ -247,8 +247,20 @@ export default function TakeTest() {
           {paper ? <Pdf source={{ uri: paper }} style={{ flex: 1, backgroundColor: "#e9edf3" }} trustAllCerts={false} /> : <ActivityIndicator style={{ marginTop: 40 }} />}
         </View>
         <ScrollView style={{ flex: 1, display: view === "omr" ? "flex" : "none" }} contentContainerStyle={{ padding: 12, paddingBottom: 40 }}>
+          <View style={s.omrHead}>
+            <Text style={s.omrHeadT}>RC Trivedi Coaching Center</Text>
+            <Text style={s.omrHeadS}>OMR उत्तर-पत्रिका • {student.name}</Text>
+          </View>
           {questions.map((_, i) => (
-            <View key={i} style={s.omrRow}>
+            <React.Fragment key={i}>
+            {i % 20 === 0 ? (
+              <Text style={s.omrSec}>
+                {questions.length === 80
+                  ? ["खण्ड – I • मानसिक योग्यता", "खण्ड – II • पर्यावरण अध्ययन", "खण्ड – III • अंकगणित", "खण्ड – IV • भाषा"][i / 20]
+                  : `प्रश्न ${i + 1} – ${Math.min(i + 20, questions.length)}`}
+              </Text>
+            ) : null}
+            <View style={s.omrRow}>
               <Text style={s.omrNo}>{i + 1}.</Text>
               {[0, 1, 2, 3].map((j) => {
                 const on = answers[i] === j;
@@ -260,6 +272,7 @@ export default function TakeTest() {
                 );
               })}
             </View>
+            </React.Fragment>
           ))}
           <Btn title="Submit Paper" icon="checkmark-done" color={C.green} loading={busy}
             onPress={() => confirm("Paper submit karein?", `${attempted}/${questions.length} prashn bhare hain. Submit ke baad badal nahi sakte.`, doSubmit)} />
@@ -320,9 +333,13 @@ const s = StyleSheet.create({
   tabT: { fontWeight: "900", color: C.navy },
   omrRow: { flexDirection: "row", alignItems: "center", backgroundColor: "#fff", borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, marginBottom: 6 },
   omrNo: { width: 38, fontWeight: "900", color: C.navy },
-  bubble: { width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: "#94a3b8", alignItems: "center", justifyContent: "center", marginHorizontal: 8 },
+  bubble: { width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: "#7a1428", alignItems: "center", justifyContent: "center", marginHorizontal: 8 },
+  omrHead: { backgroundColor: "#7a1428", borderRadius: 12, padding: 12, marginBottom: 8, alignItems: "center" },
+  omrHeadT: { color: "#ffc93c", fontWeight: "900", fontSize: 17 },
+  omrHeadS: { color: "#fff", fontWeight: "700", marginTop: 2 },
+  omrSec: { backgroundColor: "#fbe9ec", color: "#7a1428", fontWeight: "900", textAlign: "center", borderRadius: 8, paddingVertical: 6, marginTop: 8, marginBottom: 6 },
   bubbleOn: { backgroundColor: "#111827", borderColor: "#111827" },
-  bubbleT: { fontWeight: "900", color: "#475569" },
+  bubbleT: { fontWeight: "900", color: "#7a1428" },
   omrRes: { width: "19%", margin: "0.5%", borderRadius: 8, paddingVertical: 5, alignItems: "center" },
   qImg: { width: "100%", height: 200, borderRadius: 8, marginBottom: 10, backgroundColor: "#f8fafc" },
   oImg: { width: "100%", height: 90, marginTop: 6, borderRadius: 6, backgroundColor: "#fff" },

@@ -42,6 +42,7 @@ export default function More() {
       </View>
       <Row icon="create-outline" title="Profile Edit" onPress={() => router.push("/student/profile")} />
       <Row icon="help-buoy-outline" color="#b45309" title="❓ Doubt Poochhein" onPress={() => router.push("/student/doubts")} />
+      <Row icon="document-attach-outline" color="#7a1428" title="📝 OMR Sheet Download (Free)" onPress={() => Linking.openURL("https://rc-trivedi-coaching.web.app/omr-sheet.pdf")} />
       <Row icon="megaphone-outline" title="Notices / Suchna" onPress={() => router.push("/student/notices")} />
       <Row icon="cart-outline" title="Sabhi Courses" onPress={() => router.push("/courses")} />
       {student!.batchId ? (

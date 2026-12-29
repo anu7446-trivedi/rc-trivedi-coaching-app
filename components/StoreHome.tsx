@@ -82,6 +82,15 @@ export default function StoreHome() {
 
       <BannerCarousel banners={st?.banners ?? []} />
 
+      <Pressable style={[s.doubt, { backgroundColor: "#fdf2f4", borderColor: "#f3c4cc" }]} onPress={() => Linking.openURL("https://rc-trivedi-coaching.web.app/omr-sheet.pdf")}>
+        <Text style={{ fontSize: 26 }}>📝</Text>
+        <View style={{ flex: 1 }}>
+          <Text style={s.doubtT}>OMR Sheet Download (Free)</Text>
+          <Text style={s.doubtS}>Model paper ke abhyas ke liye — print karke bharein</Text>
+        </View>
+        <Ionicons name="download-outline" size={20} color={C.maroon} />
+      </Pressable>
+
       {student ? (
         <Pressable style={s.doubt} onPress={() => router.push("/student/doubts")}>
           <Text style={{ fontSize: 26 }}>❓</Text>

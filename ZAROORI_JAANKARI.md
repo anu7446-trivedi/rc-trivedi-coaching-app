@@ -180,6 +180,7 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - 🔒 Admin login chhupa: login page par "Login" shabd par 7 baar lagatar dabayein → Admin Login khulega (ho chuka, code me).
 - 📄 "PDF Paper + OMR" test: admin PDF + uttar kunji (BCAD…) daale; student paper + OMR, 2 ghante ghadi, auto submit, rank (ho chuka, code me).
 - Har test me "Har prashn ke ank" (jaise 1.25) + result me Ank, % aur progress bar (ho chuka, code me).
+- 📝 OMR sheet PDF (website/omr-sheet.pdf, branded, 80 prashn 4 khand): home + More me "OMR Sheet Download"; app ki OMR bhi isi jaisi (khand ke naam) (ho chuka, code me; website deploy se link chalega).
 - Topic-wise Test Series hataya: website se hata diya; owner ko app me Draft + Sampoorn se hatana + Play product Inactive.
 
 ### Suraksha kaam (29 Dec 2026)
