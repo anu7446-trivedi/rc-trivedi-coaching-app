@@ -189,3 +189,8 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Topic-wise: app me Draft, Sampoorn ke includes/description se hataya, Play product "buy" option Inactive.
 - Naya Google reviewer test account "Google Test" (5 se shuru wala test number; number + OTP owner ki diary me), saare course diye. Play Console → App content → Sign in details me update kiya.
 - Purana 9999999999 (Div) abhi chalu — version 18 approve hone ke BAAD Firebase se hatana hai.
+
+### Version 18 (5.1.0) — 29 Dec 2026
+- Laptop deploy ho gaya: pushNotice, rankResult, doubtAsked, doubtAnswered (asia-south1), firestore + storage rules, website (omr-sheet.pdf live).
+- Build 18: EAS 695844a2-ee2a-4825-a81f-99896f533b3c, AAB https://expo.dev/artifacts/eas/mbzDDSQER3t7hrZPBMmaIg_QrjiYZFLN23qjAOBnm1o.aab (bundle me naye features verify kiye).
+- Upload: Play Console → Production → Create new release.
