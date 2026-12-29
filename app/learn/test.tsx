@@ -147,24 +147,44 @@ export default function TakeTest() {
           </Card>
         ) : null}
         {test.omr ? (
-          <Card>
-            <Text style={{ fontWeight: "900", fontSize: 16, color: C.navy, marginBottom: 8 }}>📋 Aapki OMR jaanch</Text>
-            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-              {questions.map((_, i) => {
-                const mine = result.answers[i], right = key?.[i];
-                const ok = mine != null && mine === right;
-                return (
-                  <View key={i} style={[s.omrRes, { backgroundColor: mine == null ? "#f1f5f9" : ok ? "#e3f6ea" : "#fdecea" }]}>
-                    <Text style={{ fontWeight: "900", color: C.text, fontSize: 12 }}>{i + 1}</Text>
-                    <Text style={{ fontSize: 12, color: ok ? C.green : C.red, fontWeight: "800" }}>
-                      {mine == null ? "–" : String.fromCharCode(65 + mine)}{!ok && right != null ? ` → ${String.fromCharCode(65 + right)}` : " ✓"}
-                    </Text>
-                  </View>
-                );
-              })}
+          <View style={{ marginBottom: 12 }}>
+            <View style={s.omrHead}>
+              <Text style={s.omrHeadT}>RC Trivedi Coaching Center</Text>
+              <Text style={s.omrHeadS}>📋 OMR जाँच • {student.name}</Text>
             </View>
-            <Text style={{ color: C.sub, fontSize: 12, marginTop: 8 }}>Hara = sahi, Laal = galat (→ sahi uttar), Grey = chhoda</Text>
-          </Card>
+            <View style={{ flexDirection: "row", justifyContent: "center", flexWrap: "wrap", marginBottom: 4 }}>
+              <Text style={s.legend}>🟢 सही</Text><Text style={s.legend}>🔴 गलत</Text><Text style={s.legend}>⭕ हरा घेरा = सही उत्तर</Text>
+            </View>
+            {questions.map((_, i) => {
+              const mine = result.answers[i], right = key?.[i];
+              return (
+                <React.Fragment key={i}>
+                  {i % 20 === 0 ? (
+                    <Text style={s.omrSec}>
+                      {questions.length === 80
+                        ? ["खण्ड – I • मानसिक योग्यता", "खण्ड – II • पर्यावरण अध्ययन", "खण्ड – III • अंकगणित", "खण्ड – IV • भाषा"][i / 20]
+                        : `प्रश्न ${i + 1} – ${Math.min(i + 20, questions.length)}`}
+                    </Text>
+                  ) : null}
+                  <View style={[s.omrRow, { paddingVertical: 5 }]}>
+                    <Text style={s.omrNo}>{i + 1}.</Text>
+                    {[0, 1, 2, 3].map((j) => {
+                      const isMine = mine === j, isRight = right === j;
+                      const bg = isMine ? (isRight ? "#16a34a" : "#dc2626") : "#fff";
+                      const border = isRight ? "#16a34a" : isMine ? "#dc2626" : "#d0217a";
+                      return (
+                        <View key={j} style={[s.bubble, { width: 34, height: 34, borderRadius: 17, backgroundColor: bg, borderColor: border, borderWidth: isRight && !isMine ? 3 : 2 }]}>
+                          <Text style={[s.bubbleT, { color: isMine ? "#fff" : isRight ? "#16a34a" : "#d0217a" }]}>{String.fromCharCode(65 + j)}</Text>
+                        </View>
+                      );
+                    })}
+                    <Text style={{ marginLeft: "auto", fontSize: 16 }}>{mine == null ? "⏭" : mine === right ? "✅" : "❌"}</Text>
+                  </View>
+                </React.Fragment>
+              );
+            })}
+            <Text style={{ textAlign: "center", color: "#9b1238", fontWeight: "900", marginTop: 6 }}>RC Trivedi Coaching Center • By Anurag Trivedi Sir</Text>
+          </View>
         ) : null}
         {test.omr && paper ? (
           <View style={{ height: Dimensions.get("window").height * 0.7, borderRadius: 12, overflow: "hidden", marginBottom: 12 }}>
@@ -341,6 +361,7 @@ const s = StyleSheet.create({
   omrSec: { backgroundColor: "#fde4f0", color: "#d0217a", fontWeight: "900", textAlign: "center", borderRadius: 8, paddingVertical: 6, marginTop: 8, marginBottom: 6 },
   bubbleOn: { backgroundColor: "#111827", borderColor: "#111827" },
   bubbleT: { fontWeight: "900", color: "#d0217a" },
+  legend: { backgroundColor: "#fff", borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2, margin: 3, fontWeight: "800", color: C.text, fontSize: 12 },
   omrRes: { width: "19%", margin: "0.5%", borderRadius: 8, paddingVertical: 5, alignItems: "center" },
   qImg: { width: "100%", height: 200, borderRadius: 8, marginBottom: 10, backgroundColor: "#f8fafc" },
   oImg: { width: "100%", height: 90, marginTop: 6, borderRadius: 6, backgroundColor: "#fff" },
