@@ -18,7 +18,7 @@ export default function StudentLayout() {
       tabBarActiveTintColor: C.blue, tabBarLabelStyle: { fontWeight: "700" },
     }}>
       <Tabs.Screen name="index" options={{ title: "Home", headerTitle: "RC Trivedi Coaching", tabBarIcon: icon("home") }} />
-      <Tabs.Screen name="my-courses" options={{ title: "Mere Course", tabBarIcon: icon("library") }} />
+      <Tabs.Screen name="my-courses" options={{ title: "My Course", tabBarIcon: icon("library") }} />
       <Tabs.Screen name="results" options={{ title: "Results", tabBarIcon: icon("trophy") }} />
       <Tabs.Screen name="more" options={{ title: "Profile", tabBarIcon: icon("person-circle") }} />
       <Tabs.Screen name="notices" options={{ href: null, title: "Notices" }} />
