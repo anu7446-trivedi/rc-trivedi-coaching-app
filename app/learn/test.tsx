@@ -249,7 +249,7 @@ export default function TakeTest() {
         <ScrollView style={{ flex: 1, display: view === "omr" ? "flex" : "none" }} contentContainerStyle={{ padding: 12, paddingBottom: 40 }}>
           <View style={s.omrHead}>
             <Text style={s.omrHeadT}>RC Trivedi Coaching Center</Text>
-            <Text style={s.omrHeadS}>OMR उत्तर-पत्रिका • {student.name}</Text>
+            <Text style={s.omrHeadS}>उत्तर पत्रिका / ANSWER SHEET • {student.name}</Text>
           </View>
           {questions.map((_, i) => (
             <React.Fragment key={i}>
@@ -276,6 +276,7 @@ export default function TakeTest() {
           ))}
           <Btn title="Submit Paper" icon="checkmark-done" color={C.green} loading={busy}
             onPress={() => confirm("Paper submit karein?", `${attempted}/${questions.length} prashn bhare hain. Submit ke baad badal nahi sakte.`, doSubmit)} />
+          <Text style={{ textAlign: "center", color: "#9b1238", fontWeight: "900", marginTop: 10 }}>RC Trivedi Coaching Center • By Anurag Trivedi Sir</Text>
         </ScrollView>
       </View>
     );
@@ -333,13 +334,13 @@ const s = StyleSheet.create({
   tabT: { fontWeight: "900", color: C.navy },
   omrRow: { flexDirection: "row", alignItems: "center", backgroundColor: "#fff", borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, marginBottom: 6 },
   omrNo: { width: 38, fontWeight: "900", color: C.navy },
-  bubble: { width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: "#7a1428", alignItems: "center", justifyContent: "center", marginHorizontal: 8 },
-  omrHead: { backgroundColor: "#7a1428", borderRadius: 12, padding: 12, marginBottom: 8, alignItems: "center" },
+  bubble: { width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: "#d0217a", alignItems: "center", justifyContent: "center", marginHorizontal: 8 },
+  omrHead: { backgroundColor: "#9b1238", borderWidth: 2, borderColor: "#ffc93c", borderRadius: 12, padding: 12, marginBottom: 8, alignItems: "center" },
   omrHeadT: { color: "#ffc93c", fontWeight: "900", fontSize: 17 },
   omrHeadS: { color: "#fff", fontWeight: "700", marginTop: 2 },
-  omrSec: { backgroundColor: "#fbe9ec", color: "#7a1428", fontWeight: "900", textAlign: "center", borderRadius: 8, paddingVertical: 6, marginTop: 8, marginBottom: 6 },
+  omrSec: { backgroundColor: "#fde4f0", color: "#d0217a", fontWeight: "900", textAlign: "center", borderRadius: 8, paddingVertical: 6, marginTop: 8, marginBottom: 6 },
   bubbleOn: { backgroundColor: "#111827", borderColor: "#111827" },
-  bubbleT: { fontWeight: "900", color: "#7a1428" },
+  bubbleT: { fontWeight: "900", color: "#d0217a" },
   omrRes: { width: "19%", margin: "0.5%", borderRadius: 8, paddingVertical: 5, alignItems: "center" },
   qImg: { width: "100%", height: 200, borderRadius: 8, marginBottom: 10, backgroundColor: "#f8fafc" },
   oImg: { width: "100%", height: 90, marginTop: 6, borderRadius: 6, backgroundColor: "#fff" },
