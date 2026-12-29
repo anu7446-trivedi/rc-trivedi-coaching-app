@@ -194,3 +194,5 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Laptop deploy ho gaya: pushNotice, rankResult, doubtAsked, doubtAnswered (asia-south1), firestore + storage rules, website (omr-sheet.pdf live).
 - Build 18: EAS 695844a2-ee2a-4825-a81f-99896f533b3c, AAB https://expo.dev/artifacts/eas/mbzDDSQER3t7hrZPBMmaIg_QrjiYZFLN23qjAOBnm1o.aab (bundle me naye features verify kiye).
 - Upload: Play Console → Production → Create new release.
+- 29 Dec: Version 18 (5.1.0) Production me "Changes in review" ✅ (Sign in details wala badlav approve ho chuka).
+- Approve hone ke BAAD: (1) Firebase se purana 9999999999 test number hatana, (2) 50 Model Test me ek PDF khol kar Save (ginti theek), (3) Settings me YouTube/Insta/FB links + Toppers, (4) advertising.
