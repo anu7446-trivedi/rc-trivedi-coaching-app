@@ -76,7 +76,7 @@ export type Enquiry = { id: string; name: string; mobile: string; className?: st
 
 export const CATEGORIES: { key: Category; label: string; short: string; color: string; icon: string }[] = [
   { key: "full", label: "Sampoorn Course (Sab Vishay)", short: "Sampoorn Course", color: "#b91c1c", icon: "trophy" },
-  { key: "maths", label: "Ganit (Maths)", short: "Ganit / Maths", color: "#1d4ed8", icon: "calculator" },
+  { key: "maths", label: "Ganit (Maths)", short: "Maths", color: "#1d4ed8", icon: "calculator" },
   { key: "reasoning", label: "Reasoning (Mansik Yogyata)", short: "Reasoning", color: "#7c3aed", icon: "extension-puzzle" },
   { key: "hindi", label: "Hindi (Bhasha)", short: "Hindi", color: "#c2410c", icon: "language" },
   { key: "evs", label: "EVS / Paryavaran", short: "EVS", color: "#15803d", icon: "leaf" },
