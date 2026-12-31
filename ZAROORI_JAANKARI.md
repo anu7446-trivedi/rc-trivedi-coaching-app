@@ -196,3 +196,5 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Upload: Play Console → Production → Create new release.
 - 29 Dec: Version 18 (5.1.0) Production me "Changes in review" ✅ (Sign in details wala badlav approve ho chuka).
 - Approve hone ke BAAD: (1) Firebase se purana 9999999999 test number hatana, (2) 50 Model Test me ek PDF khol kar Save (ginti theek), (3) Settings me YouTube/Insta/FB links + Toppers, (4) advertising.
+- 31 Dec 2026: ✅ Version 18 (5.1.0) PUBLISHED (Play Console notification "App update published").
+- 11 model paper (A–K) + uttar kunji taiyaar (owner ke paas; kunji GitHub me NAHI rakhi). App me "PDF Paper + OMR" se daalne hain.
