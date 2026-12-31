@@ -63,6 +63,7 @@ export default function ItemEdit() {
   const [perQ, setPerQ] = useState("1");
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [imgBusy, setImgBusy] = useState("");
 
   useEffect(() => {
     getItems(cid).then((its) => setSections([...new Set(its.map((i) => i.section).filter(Boolean) as string[])]));
@@ -87,7 +88,6 @@ export default function ItemEdit() {
   if (!ready) return <Loading />;
 
   const upd = (i: number, f: (q: Question) => Question) => setQs((all) => all.map((q, k) => (k === i ? f(q) : q)));
-  const [imgBusy, setImgBusy] = useState("");
   /** Figure ki photo chuno → upload → link wapas */
   const pickImg = async (tag: string, done: (url: string) => void) => {
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.7, allowsEditing: true });
@@ -170,7 +170,7 @@ export default function ItemEdit() {
           <>
             <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
               <Chip label="✍️ Likhe hue prashn" active={!omr} onPress={() => setOmr(false)} />
-              <Chip label="📄 PDF Paper + OMR" active={omr} onPress={() => { setOmr(true); if (duration === "30") setDuration("120"); }} />
+              <Chip label="📄 PDF + OMR" active={omr} onPress={() => { setOmr(true); if (duration === "30") setDuration("120"); }} />
             </View>
             {omr ? (
               <>
