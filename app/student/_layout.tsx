@@ -10,7 +10,7 @@ const icon = (name: keyof typeof Ionicons.glyphMap) => ({ color, size }: { color
 export default function StudentLayout() {
   const { user, student, loading } = useAuth();
   if (loading) return <Loading />;
-  if (!user) return <Redirect href="/login" />;
+  if (!user) return <Redirect href="/" />;
   if (!student) return <Redirect href="/register" />;
   return (
     <Tabs screenOptions={{

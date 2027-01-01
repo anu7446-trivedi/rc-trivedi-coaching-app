@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Pressable, Text } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
 import { router } from "expo-router";
 import { authErrorHi, useAuth } from "../lib/auth";
 import { Btn, Card, H, Input, Screen, Sub, notify } from "../components/ui";
 import { C } from "../lib/theme";
 
-export default function Login() {
+export default function Login({ welcome = false }: { welcome?: boolean }) {
   const { sendOtp, confirmOtp, loginAdmin, user, isAdmin, student } = useAuth();
   const [mode, setMode] = useState<"student" | "admin">("student");
   const taps = useRef(0);
@@ -57,6 +57,14 @@ export default function Login() {
 
   return (
     <Screen>
+      {welcome && (
+        <View style={{ alignItems: "center", marginTop: 8, marginBottom: 14 }}>
+          <Image source={require("../assets/logo.png")} style={{ width: 96, height: 96, borderRadius: 20 }} />
+          <Text style={{ fontSize: 20, fontWeight: "900", color: C.navy, marginTop: 10, textAlign: "center" }}>RC Trivedi Coaching Center</Text>
+          <Text style={{ color: C.sub, fontWeight: "700", marginTop: 2 }}>By Anurag Trivedi Sir</Text>
+          <Text style={{ color: C.green, fontWeight: "800", marginTop: 8, textAlign: "center" }}>🎁 Login karte hi FREE course aur test dekhein</Text>
+        </View>
+      )}
       {/* Admin login chhupa hai: "Login" shabd par lagatar 7 baar dabane se khulta hai (sirf owner ko pata). */}
       <Pressable onPress={() => {
         taps.current += 1;

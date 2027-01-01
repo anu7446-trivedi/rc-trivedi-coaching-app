@@ -1,11 +1,10 @@
 import React from "react";
-import { Pressable } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
-import { Redirect, router, Stack } from "expo-router";
+import { Redirect, Stack } from "expo-router";
 import { useAuth } from "../lib/auth";
-import StoreHome from "../components/StoreHome";
+import Login from "./login";
 import { Loading } from "../components/ui";
 
+// Pehle sirf login dikhe; login ke baad hi courses wala home khule.
 export default function Index() {
   const { user, isAdmin, student, loading } = useAuth();
   if (loading) return <Loading />;
@@ -14,14 +13,8 @@ export default function Index() {
   if (user && student) return <Redirect href="/student" />;
   return (
     <>
-      <Stack.Screen options={{
-        headerRight: () => (
-          <Pressable onPress={() => router.push("/login")} hitSlop={10}>
-            <Ionicons name="log-in-outline" size={26} color="#fff" />
-          </Pressable>
-        ),
-      }} />
-      <StoreHome />
+      <Stack.Screen options={{ title: "RC Trivedi Coaching" }} />
+      <Login welcome />
     </>
   );
 }

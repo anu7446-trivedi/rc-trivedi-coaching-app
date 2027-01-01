@@ -6,7 +6,7 @@ import { Loading } from "../../components/ui";
 export default function AdminLayout() {
   const { user, isAdmin, loading } = useAuth();
   if (loading) return <Loading />;
-  if (!user || !isAdmin) return <Redirect href="/login" />;
+  if (!user || !isAdmin) return <Redirect href="/" />;
   return (
     <Stack screenOptions={{ headerStyle: { backgroundColor: C.maroon }, headerTintColor: "#fff", headerTitleStyle: { fontWeight: "800" } }}>
       <Stack.Screen name="index" options={{ title: "Admin Panel" }} />
