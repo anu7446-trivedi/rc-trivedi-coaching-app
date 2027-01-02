@@ -203,3 +203,4 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Version 20 ka plan (owner ne haan kaha, 2 Jan 2027): (1) Result Card WhatsApp share (logo, naam, ank, rank, Play link), (2) Abhibhavak Report (vishay-war %), (3) Har Ravivar Mega Mock Test + Top 10, (4) Navodaya eligibility checker (tareekhein sarkari notification se milakar hi).
 - Owner ke kaam (bina update): Toppers bharna, abhibhavakon se Play rating/review, Sir ka 1-2 min intro video.
 - 2 Jan 2027: Firestore rules (DOB) laptop se deploy ✅. Build 20 (5.2.0, version 19 wale sudhar + Result Card): EAS 2b41a6fa-a69b-423c-a263-d867929fcc1b, AAB https://expo.dev/artifacts/eas/dxQXqPI0bA4UVPKQZM5M30dOO0GCB7nGpfX9dmXgHuA.aab (bundle me features verify). Build 19 (cb78dd9d) istemal nahi hua.
+- 2 Jan 2027: Build 20 (5.2.0) Production me submit ✅ — 'Changes in review'.
