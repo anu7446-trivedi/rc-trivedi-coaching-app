@@ -200,3 +200,5 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - 11 model paper (A–K) + uttar kunji taiyaar (owner ke paas; kunji GitHub me NAHI rakhi). App me "PDF Paper + OMR" se daalne hain.
 - Version 19 (taiyaar, build baaki): pehle Login page; test Edit crash fix; "PDF + OMR" naam; Kram 0 fix; OMR sheet app ke andar + Download; paper % aur cache; student DOB (register + profile + admin).
 - ⚠️ Version 19 bhejne se PEHLE laptop se `firebase deploy --only firestore:rules` zaroor karein (DOB field ka niyam). Warna naye student ka register fail hoga.
+- Version 20 ka plan (owner ne haan kaha, 2 Jan 2027): (1) Result Card WhatsApp share (logo, naam, ank, rank, Play link), (2) Abhibhavak Report (vishay-war %), (3) Har Ravivar Mega Mock Test + Top 10, (4) Navodaya eligibility checker (tareekhein sarkari notification se milakar hi).
+- Owner ke kaam (bina update): Toppers bharna, abhibhavakon se Play rating/review, Sir ka 1-2 min intro video.
