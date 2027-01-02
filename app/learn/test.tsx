@@ -4,6 +4,7 @@ import { Paths } from "expo-file-system";
 import Pdf from "react-native-pdf";
 import { ref, writeToFile } from "@react-native-firebase/storage";
 import ReactNativeBlobUtil from "react-native-blob-util";
+import { ResultCardButton } from "../../components/ResultCard";
 import { storage } from "../../lib/firebase";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { usePreventScreenCapture } from "expo-screen-capture";
@@ -140,6 +141,11 @@ export default function TakeTest() {
             </Text>
           ) : <Text style={{ color: "#c8d4e6", fontSize: 12, marginTop: 6 }}>Rank aa rahi hai…</Text>}
         </Card>
+        {sc ? (() => {
+          const mk = marksOf(sc.right, sc.total, test.marksPerQ ?? 1);
+          return <ResultCardButton name={student.name} test={test.title} got={mk.got} max={mk.max} pct={mk.pct}
+            right={sc.right} wrong={sc.wrong} skipped={sc.skipped} rank={lb ? rankOf(lb, student.id) : null} />;
+        })() : null}
         {lb && lb.entries.length > 1 ? (
           <Card>
             <Text style={{ fontWeight: "900", fontSize: 16, color: C.navy, marginBottom: 6 }}>🥇 Toppers</Text>
