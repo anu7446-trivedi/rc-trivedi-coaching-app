@@ -198,3 +198,5 @@ enquiry, settings (banner, owner card, UPI, Buy Now switch).
 - Approve hone ke BAAD: (1) Firebase se purana 9999999999 test number hatana, (2) 50 Model Test me ek PDF khol kar Save (ginti theek), (3) Settings me YouTube/Insta/FB links + Toppers, (4) advertising.
 - 31 Dec 2026: ✅ Version 18 (5.1.0) PUBLISHED (Play Console notification "App update published").
 - 11 model paper (A–K) + uttar kunji taiyaar (owner ke paas; kunji GitHub me NAHI rakhi). App me "PDF Paper + OMR" se daalne hain.
+- Version 19 (taiyaar, build baaki): pehle Login page; test Edit crash fix; "PDF + OMR" naam; Kram 0 fix; OMR sheet app ke andar + Download; paper % aur cache; student DOB (register + profile + admin).
+- ⚠️ Version 19 bhejne se PEHLE laptop se `firebase deploy --only firestore:rules` zaroor karein (DOB field ka niyam). Warna naye student ka register fail hoga.

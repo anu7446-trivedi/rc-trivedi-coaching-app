@@ -30,6 +30,7 @@ export default function StudentEdit() {
       <Card>
         <Text style={{ fontWeight: "900", fontSize: 18, color: C.text }}>{s.name}</Text>
         <Text style={{ color: C.sub }}>📞 {phone} • {s.className || "—"} • Pita: {s.fatherName || "—"}</Text>
+        <Text style={{ color: C.sub }}>🎂 Janm tithi: {s.dob || "—"}</Text>
         <Text style={{ color: C.sub }}>📍 {s.address || "—"} • Juda: {fmtDate(s.createdAt)}</Text>
         <View style={{ flexDirection: "row", gap: 8, marginTop: 8 }}>
           <Btn small title="Call" icon="call" color={C.green} onPress={() => Linking.openURL(`tel:${phone}`)} />

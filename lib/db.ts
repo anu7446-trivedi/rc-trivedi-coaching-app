@@ -25,7 +25,7 @@ export type Settings = {
   buyEnabled?: boolean;
 };
 export type Student = {
-  id: string; name: string; phone: string; fatherName?: string; className?: string; photoUrl?: string;
+  id: string; name: string; phone: string; fatherName?: string; dob?: string; className?: string; photoUrl?: string;
   address?: string; batchId?: string; monthlyFee?: number; active: boolean; createdAt?: TS;
 };
 export type Category = "maths" | "reasoning" | "hindi" | "evs" | "full" | "tests" | "free" | "other";
@@ -162,6 +162,19 @@ export async function uploadImage(localUri: string, folder: string) {
 const normStudent = (s: any): Student => ({ ...s, phone: s.phone ?? (s.mobile ? `+91${s.mobile}` : ""), name: s.name ?? "" });
 export const getStudents = async () => (await list<any>("students")).map(normStudent);
 export const getStudent = async (id: string) => { const s = await one<any>("students", id); return s ? normStudent(s) : null; };
+/** DOB likhte waqt apne aap "/" lagao: 15082015 -> 15/08/2015 */
+export function fmtDobInput(v: string) {
+  const d = v.replace(/\D/g, "").slice(0, 8);
+  return [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join("/");
+}
+/** DD/MM/YYYY sahi hai? */
+export function validDob(v: string) {
+  const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
+  if (!m) return false;
+  const [dd, mm, yy] = [+m[1], +m[2], +m[3]];
+  const dt = new Date(yy, mm - 1, dd);
+  return dt.getFullYear() === yy && dt.getMonth() === mm - 1 && dt.getDate() === dd && yy >= 1990 && dt <= new Date();
+}
 export const createMyProfile = (uid: string, p: Omit<Student, "id" | "active" | "createdAt">) =>
   setDoc(doc(db, "students", uid), { ...p, active: true, createdAt: serverTimestamp() });
 export const updateStudent = (id: string, data: Partial<Student>) => updateDoc(doc(db, "students", id), data as any);
@@ -173,7 +186,7 @@ export async function uploadMyPhoto(uid: string, localUri: string) {
   await updateDoc(doc(db, "students", uid), { photoUrl: url });
   return url;
 }
-export const updateMyProfile = (id: string, data: Pick<Student, "name" | "fatherName" | "className" | "address">) =>
+export const updateMyProfile = (id: string, data: Pick<Student, "name" | "fatherName" | "dob" | "className" | "address">) =>
   updateDoc(doc(db, "students", id), data as any);
 
 /** Student apna account khud delete kare (Play Store niyam). Payment records kanoon ke liye rehte hain. */
