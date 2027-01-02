@@ -13,6 +13,7 @@ export default function Layout() {
           <Stack.Screen name="index" options={{ title: "RC Trivedi Coaching" }} />
           <Stack.Screen name="login" options={{ title: "Login" }} />
           <Stack.Screen name="register" options={{ title: "Apni Jaankari", headerBackVisible: false }} />
+          <Stack.Screen name="omr" options={{ title: "OMR Sheet" }} />
           <Stack.Screen name="enquiry" options={{ title: "Admission Enquiry" }} />
           <Stack.Screen name="courses" options={{ title: "Courses" }} />
           <Stack.Screen name="course/[id]" options={{ title: "Course" }} />

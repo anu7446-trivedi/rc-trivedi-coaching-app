@@ -82,7 +82,7 @@ export default function StoreHome() {
 
       <BannerCarousel banners={st?.banners ?? []} />
 
-      <Pressable style={[s.doubt, { backgroundColor: "#fdf2f4", borderColor: "#f3c4cc" }]} onPress={() => Linking.openURL("https://rc-trivedi-coaching.web.app/omr-sheet.pdf")}>
+      <Pressable style={[s.doubt, { backgroundColor: "#fdf2f4", borderColor: "#f3c4cc" }]} onPress={() => router.push("/omr")}>
         <Text style={{ fontSize: 26 }}>📝</Text>
         <View style={{ flex: 1 }}>
           <Text style={s.doubtT}>OMR Sheet Download (Free)</Text>

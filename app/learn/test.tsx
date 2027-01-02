@@ -3,6 +3,7 @@ import { ActivityIndicator, Dimensions, Image, Pressable, ScrollView, StyleSheet
 import { Paths } from "expo-file-system";
 import Pdf from "react-native-pdf";
 import { ref, writeToFile } from "@react-native-firebase/storage";
+import ReactNativeBlobUtil from "react-native-blob-util";
 import { storage } from "../../lib/firebase";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { usePreventScreenCapture } from "expo-screen-capture";
@@ -23,6 +24,7 @@ export default function TakeTest() {
   const [lb, setLb] = useState<Leaderboard | null>(null);
   const [paper, setPaper] = useState<string | null>(null); // OMR test: phone me aayi PDF
   const [paperErr, setPaperErr] = useState<string | null>(null);
+  const [pct, setPct] = useState(0);
   const [view, setView] = useState<"paper" | "omr">("paper");
   const [started, setStarted] = useState(false);
   const [answers, setAnswers] = useState<(number | null)[]>([]);
@@ -36,7 +38,15 @@ export default function TakeTest() {
       const sp = storagePathOf(t.url);
       if (!sp) throw new Error("Paper nahi mila.");
       const dest = `${Paths.cache.uri.replace(/^file:\/\//, "").replace(/\/$/, "")}/paper_${iid}.pdf`;
-      await writeToFile(ref(storage, sp), dest);
+      // Pehle khul chuka paper phone me rakha rehta hai — dobara download nahi hota.
+      const have = await ReactNativeBlobUtil.fs.exists(dest).catch(() => false);
+      if (!have) {
+        const task = writeToFile(ref(storage, sp), dest);
+        task.on("state_changed", (snap) => {
+          if (snap.totalBytes > 0) setPct(Math.round((snap.bytesTransferred / snap.totalBytes) * 100));
+        });
+        await task;
+      }
       setPaper(`file://${dest}`);
     } catch (e: any) { setPaperErr(e?.message ?? "Paper khul nahi paya"); }
   };
@@ -237,7 +247,7 @@ export default function TakeTest() {
           <Card>
             <Text style={s.info}>📄 Upar paper dikhega, neeche "✏️ OMR" dabakar har prashn ka A/B/C/D gola bharein.</Text>
             <Text style={s.info}>🔁 Paper aur OMR ke beech kabhi bhi aa-ja sakte hain, ghadi chalti rahegi.</Text>
-            {!paper && !paperErr ? <Text style={[s.info, { color: C.orange }]}>⏳ Paper download ho raha hai…</Text> : null}
+            {!paper && !paperErr ? <Text style={[s.info, { color: C.orange }]}>⏳ Paper khul raha hai… {pct > 0 ? `${pct}%` : ""}</Text> : null}
             {paperErr ? <Text style={[s.info, { color: C.red }]}>{paperErr}</Text> : null}
           </Card>
         ) : null}
